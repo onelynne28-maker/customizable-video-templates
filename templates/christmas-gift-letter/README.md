@@ -1,4 +1,13 @@
 # 圣诞礼盒里的祝福信 / Christmas Letter Surprise
+
+## 效果预览
+
+![开盒与分段祝福动态预览](preview/preview.gif)
+
+[查看有声完整样片](preview/sample.mp4) · [原音频](audio/original.m4a) · [编辑配置](animation/config.json)
+
+动图静音循环，有声样片保留原音频。
+
 圣诞礼盒打开后，一封冬青红果装饰的专属祝福信从盒内升起。
 
 ## 三层与时间线
