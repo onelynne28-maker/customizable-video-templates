@@ -1,0 +1,14 @@
+{
+  "dimensions": [
+    720,
+    1280
+  ],
+  "fps": 30,
+  "duration_seconds": 10.08,
+  "audio_tracks": 1,
+  "original_and_sample_audio_sha256": "f90123efca38e08b88282148d443254fa4c2a81db82cfbd651cdd5376f042def",
+  "audio_preservation": "original AAC packets copied without reencoding",
+  "visual_review": "cover checked; all text within decorated paper; no top overlay or mask",
+  "generation_cost_this_task": 0,
+  "text_reveal": "staggered smoothstep fade with 8px lift; title, recipient, body line1, body line2, signature"
+}

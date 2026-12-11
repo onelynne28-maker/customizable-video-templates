@@ -1,0 +1,177 @@
+{
+  "id": "christmas-gift-letter",
+  "price_spark": null,
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": 10.08
+  },
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/base.mp4",
+        "start": 0,
+        "dur": 10.08
+      }
+    ],
+    "variants": [
+      "base"
+    ],
+    "safe_zones": [
+      {
+        "id": "letter",
+        "rect": [
+          60,
+          680,
+          600,
+          470
+        ]
+      }
+    ]
+  },
+  "animation_layer": {
+    "palettes": {
+      "classic": {
+        "paper": "#f2e8cf",
+        "ink": "#542c29",
+        "holly": "#294d3b",
+        "berry": "#7a1f24"
+      }
+    },
+    "elements": [
+      {
+        "component": "decorated-letter",
+        "appear": 7,
+        "disappear": 10.08,
+        "asset": "animation/assets/letter-base.png",
+        "rect": [
+          60,
+          680,
+          600,
+          470
+        ],
+        "track": [
+          {
+            "time": 7,
+            "center": [
+              360,
+              882
+            ],
+            "scale": 0.35
+          },
+          {
+            "time": 7.8,
+            "center": [
+              360,
+              915
+            ],
+            "scale": 1
+          }
+        ],
+        "easing": "cubic-out",
+        "lines": [
+          "{title}",
+          "{recipient}",
+          "{line1}",
+          "{line2}",
+          "{signature}"
+        ],
+        "fonts": [
+          "animation/fonts/GreatVibes-Regular.ttf",
+          "animation/fonts/LibreBaskerville.ttf"
+        ],
+        "text_reveal": [
+          {
+            "field": "title",
+            "start": 7.65,
+            "duration": 0.45,
+            "rise_px": 8,
+            "easing": "smoothstep"
+          },
+          {
+            "field": "recipient",
+            "start": 7.85,
+            "duration": 0.45,
+            "rise_px": 8,
+            "easing": "smoothstep"
+          },
+          {
+            "field": "line1",
+            "start": 8.1,
+            "duration": 0.45,
+            "rise_px": 8,
+            "easing": "smoothstep"
+          },
+          {
+            "field": "line2",
+            "start": 8.35,
+            "duration": 0.45,
+            "rise_px": 8,
+            "easing": "smoothstep"
+          },
+          {
+            "field": "signature",
+            "start": 8.65,
+            "duration": 0.45,
+            "rise_px": 8,
+            "easing": "smoothstep"
+          }
+        ]
+      }
+    ]
+  },
+  "audio_layer": {
+    "original": {
+      "file": "audio/original.m4a",
+      "at": 0,
+      "preserve": true
+    },
+    "bgm": {
+      "default": "original"
+    },
+    "sfx": [],
+    "voice": null
+  },
+  "order_form": [
+    {
+      "key": "title",
+      "type": "text",
+      "required": true,
+      "max": 24
+    },
+    {
+      "key": "recipient",
+      "type": "text",
+      "required": true,
+      "max": 24
+    },
+    {
+      "key": "line1",
+      "type": "text",
+      "required": true,
+      "max": 28
+    },
+    {
+      "key": "line2",
+      "type": "text",
+      "required": true,
+      "max": 28
+    },
+    {
+      "key": "signature",
+      "type": "text",
+      "required": true,
+      "max": 24
+    }
+  ],
+  "qc": [
+    "30 fps",
+    "10.08 seconds",
+    "one audio stream",
+    "original audio hash identical",
+    "text within paper",
+    "paper starts after opening",
+    "no top text or mask"
+  ]
+}

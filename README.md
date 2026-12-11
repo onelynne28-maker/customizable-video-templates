@@ -12,6 +12,8 @@
 | 姜饼人寄信，展开定制祝福与合影 | 圣诞老人碰落礼盒，贺卡展开 | 从大屏接住礼物，浮现拍立得和祝福 |
 | [有声原片 · 15 秒](templates/christmas-glasshouse/preview/sample.mp4) | [有声原片 · 15 秒](templates/santa-gift-mishap/preview/sample.mp4) | [有声原片 · 11 秒](templates/christmas-screen-gift/preview/sample.mp4) |
 
+| [圣诞礼盒里的祝福信](templates/christmas-gift-letter/README.md) | 720×1280 / 30fps / 10.08秒 | 装饰信纸、分段浮现祝福、保留原音频 | [sample.mp4](templates/christmas-gift-letter/preview/sample.mp4) |
+
 ## 新增模板
 每个目录包含 README.md、video/、animation/template.json、animation/config.json、audio/ 和 preview/。分别保留底片、可编辑叠加、声音与授权说明。定制售价由商家设置，不等同于历史生成成本。
 
