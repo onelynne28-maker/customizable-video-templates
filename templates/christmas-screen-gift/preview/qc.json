@@ -1,0 +1,24 @@
+{
+  "sample": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_frames": "330"
+      },
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "nb_frames": "475"
+      }
+    ],
+    "format": {
+      "duration": "11.000000"
+    }
+  },
+  "audio_payload": "SHA256=2fefdd501430914647250d12510d09683899677d7d3e484eb387a6bab951ebfe",
+  "custom_order_test": true
+}

@@ -10,5 +10,11 @@
     "title": "圣诞老人的礼盒惊喜",
     "path": "templates/santa-gift-mishap",
     "manifest": "templates/santa-gift-mishap/animation/template.json"
+  },
+  {
+    "id": "christmas-screen-gift",
+    "title": "圣诞老人把礼物送出大屏",
+    "path": "templates/christmas-screen-gift",
+    "manifest": "templates/christmas-screen-gift/animation/template.json"
   }
 ]

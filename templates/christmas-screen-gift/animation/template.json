@@ -1,0 +1,36 @@
+{
+  "id": "christmas-screen-gift",
+  "title": "圣诞老人把礼物送出大屏",
+  "description": "接住从雪夜巨屏飞出的红礼盒，让一张合影和一句祝福留在掌心。",
+  "price_spark": null,
+  "canvas": {"width":720,"height":1280,"fps":30,"duration":11},
+  "video_layer": {
+    "segments":[{"file":"video/base.mp4","start":0,"dur":11}],
+    "variants":["base"],
+    "safe_zones":[{"id":"photo","rect":[110,530,500,440]},{"id":"greeting","rect":[32,1130,656,110]}]
+  },
+  "animation_layer":{
+    "palettes":{
+      "classic":{"card":"#FFF7E9","ink":"#503823","text":"#FFF4E2"},
+      "frost":{"card":"#EFF9FF","ink":"#153856","text":"#F1FDFF"},
+      "rose":{"card":"#FFF0EF","ink":"#732D37","text":"#FFE5DE"}
+    },
+    "elements":[
+      {"component":"polaroid","appear":7.05,"disappear":11,"rect":[110,530,500,440],"track":[[7.05,360,756],[7.85,360,744]],"angle_deg":-4,"width":440,"initial_width":345,"fade":0.36,"fields":{"photo":"{photo}","caption":"{caption}"}},
+      {"component":"bottom-gradient","appear":8.2,"disappear":11,"rect":[0,986,720,294],"opacity":0.52,"fade":0.65},
+      {"component":"message","appear":8.45,"disappear":11,"rect":[32,1144,656,42],"lines":["{message}"],"fade":0.65},
+      {"component":"signature","appear":9,"disappear":11,"rect":[32,1191,656,34],"lines":["{sign}"],"fade":0.55}
+    ]
+  },
+  "audio_layer":{"bgm":{"default":"audio/original.m4a","in_at":0},"sfx":[],"voice":{"at":6,"max":5,"duck_bgm_db":-10,"extend_tail":false}},
+  "order_form":[
+    {"key":"photo","type":"image","required":true},
+    {"key":"caption","type":"text","max":20,"required":true},
+    {"key":"message","type":"text","max":52,"required":true},
+    {"key":"sign","type":"text","max":28,"required":true},
+    {"key":"palette","options":["classic","frost","rose"]},
+    {"key":"voice","type":"audio","max_sec":5,"required":false},
+    {"key":"bgm","options":["default","upload","none"]}
+  ],
+  "qc":["330 frames","one audio track","safe photo and text bounds","original AAC preserved by default"]
+}
