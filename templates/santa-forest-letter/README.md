@@ -1,5 +1,9 @@
 # Santa Forest Letter
 
+![动态预览](preview/sample.gif)
+
+[播放带声音的完整样片](preview/sample.mp4)
+
 15-second 720×1280, 30fps Christmas video template. No photograph is used.
 
 Generated layer: Santa's car, roof presents, snowy forest, squirrels, box, floating blank paper, original generated music and sound.
