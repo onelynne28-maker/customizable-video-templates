@@ -16,5 +16,11 @@
     "title": "圣诞老人把礼物送出大屏",
     "path": "templates/christmas-screen-gift",
     "manifest": "templates/christmas-screen-gift/animation/template.json"
+  },
+  {
+    "id": "christmas-balloon-burst",
+    "title": "圣诞气球树的快递惊喜",
+    "path": "templates/christmas-balloon-burst",
+    "manifest": "templates/christmas-balloon-burst/animation/template.json"
   }
 ]

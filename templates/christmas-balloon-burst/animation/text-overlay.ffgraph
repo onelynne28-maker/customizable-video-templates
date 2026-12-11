@@ -1,0 +1,8 @@
+color=c=black@0.15:s=720x1280:r=24:d=12.1,format=rgba,fade=t=in:st=9:d=0.8:alpha=1[shade];
+[0:v][shade]overlay=shortest=1,format=gbrp[base];
+color=c=black:s=720x1280:r=24:d=12.1,format=gbrp,drawtext=fontfile='/System/Library/Fonts/Supplemental/Georgia Italic.ttf':text='Merry':fontsize=118:fontcolor=0xFFF36A:x=(w-text_w)/2:y=300,drawtext=fontfile='/System/Library/Fonts/Supplemental/Georgia Italic.ttf':text='Christmas':fontsize=108:fontcolor=0xFFF36A:x=(w-text_w)/2:y=435,drawtext=fontfile='/System/Library/Fonts/Supplemental/Brush Script.ttf':text='For Olivia':fontsize=100:fontcolor=0xFFF36A:x=(w-text_w)/2:y=585,split=3[sharp][near][wide];
+[near]gblur=sigma=7[halo1];
+[wide]gblur=sigma=24,eq=brightness=0.015[halo2];
+[sharp][halo1]blend=all_mode=addition[lit];
+[lit][halo2]blend=all_mode=addition,fade=t=in:st=9.1:d=0.9[text];
+[base][text]blend=all_mode=screen:shortest=1,format=yuv420p[out]

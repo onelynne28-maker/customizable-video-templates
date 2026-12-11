@@ -16,3 +16,9 @@
 每个目录包含 README.md、video/、animation/template.json、animation/config.json、audio/ 和 preview/。分别保留底片、可编辑叠加、声音与授权说明。定制售价由商家设置，不等同于历史生成成本。
 
 本仓库为私人仓库。各模板素材的具体授权以其独立说明为准；不作统一公共授权。
+
+## 圣诞气球树的快递惊喜
+
+[模板说明](templates/christmas-balloon-burst/README.md) · [有声样片](templates/christmas-balloon-burst/preview/sample.mp4)
+
+![圣诞气球树样片](templates/christmas-balloon-burst/preview/sample.gif)

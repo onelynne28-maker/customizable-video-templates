@@ -1,0 +1,119 @@
+{
+  "id": "christmas-balloon-burst",
+  "title": "圣诞气球树的快递惊喜",
+  "description": "快递箱滚入挣动，气球树弹出，满屏彩带雪花中亮起专属祝福。",
+  "price_spark": null,
+  "historical_generation_cost_spark": {
+    "selected_video": 156,
+    "all_video_attempts": 312,
+    "paid_image_attempts": 4.68
+  },
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30
+  },
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/base.mp4",
+        "start": 0,
+        "dur": 12.042
+      }
+    ],
+    "variants": [],
+    "safe_zones": [
+      {
+        "id": "greeting",
+        "rect": [
+          50,
+          280,
+          620,
+          420
+        ]
+      }
+    ]
+  },
+  "animation_layer": {
+    "config": "animation/config.json",
+    "renderer": "animation/render.py",
+    "elements": [
+      {
+        "component": "dim",
+        "appear": 9,
+        "opacity": 0.15
+      },
+      {
+        "component": "glowing-greeting",
+        "appear": 9.1,
+        "fade": 0.9,
+        "rect": [
+          50,
+          280,
+          620,
+          420
+        ],
+        "lines": [
+          "{greeting[0]}",
+          "{greeting[1]}",
+          "For {recipient}"
+        ],
+        "color": "#FFF36A",
+        "glow_sigma": [
+          7,
+          24
+        ]
+      }
+    ]
+  },
+  "audio_layer": {
+    "original": {
+      "file": "audio/original.m4a",
+      "at": 0,
+      "contains": "Generated combined music and sound effects; preserved from approved video"
+    },
+    "bgm": {
+      "default": null
+    },
+    "sfx": [],
+    "voice": {
+      "at": 9,
+      "max": 3,
+      "duck_bgm_db": -10,
+      "extend_tail": false,
+      "implemented": false
+    }
+  },
+  "order_form": [
+    {
+      "key": "recipient",
+      "max": 16,
+      "required": true,
+      "default": "Olivia"
+    },
+    {
+      "key": "greeting",
+      "type": "text_lines",
+      "max_lines": 2,
+      "default": [
+        "Merry",
+        "Christmas"
+      ]
+    }
+  ],
+  "qc": [
+    "720x1280",
+    "30 fps",
+    "silent base",
+    "one sample audio track",
+    "text inside safe zone"
+  ],
+  "rights": {
+    "fonts": "Bundled fonts OFL; macOS fonts not distributed",
+    "audio": "AI-generated original audio preserved, not CC0; rights require platform verification"
+  },
+  "publishing": {
+    "status": "draft",
+    "merchant_price": null
+  }
+}

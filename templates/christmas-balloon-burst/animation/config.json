@@ -1,0 +1,12 @@
+{
+  "recipient": "Olivia",
+  "greeting": [
+    "Merry",
+    "Christmas"
+  ],
+  "dedication": "For {recipient}",
+  "overlay_start": 9.1,
+  "fade_seconds": 0.9,
+  "darkness": 0.15,
+  "color": "#FFF36A"
+}
