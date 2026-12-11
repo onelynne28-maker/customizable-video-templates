@@ -6,6 +6,10 @@
 
 720 × 1280，30 fps，11 秒。单价由商家填写，price_spark 暂为 null。
 
+![圣诞老人把礼物送出大屏完整动态预览](preview/sample.gif)
+
+[有声原片 · 11 秒](preview/sample.mp4)
+
 ## 制作与定制
 
 | 时间 | 生成画面 | 可换叠加 | 版位 |

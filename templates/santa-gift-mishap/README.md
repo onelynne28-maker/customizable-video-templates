@@ -2,6 +2,10 @@
 
 圣诞老人拆礼物时意外碰落礼盒，散落的贺卡展开为专属圣诞祝福。
 
+![圣诞老人的礼盒惊喜完整动态预览](preview/sample.gif)
+
+[有声原片 · 15 秒](preview/sample.mp4)
+
 ## 三层结构
 - video/base.mp4：生成一次共用的无声 happywan 底片，720×1280、30 fps、15秒。
 - animation/template.json：照片透视、英文居中文字、透明渐变。animation/config.json 集中保存用户内容；照片完整显示，不裁切人物。
