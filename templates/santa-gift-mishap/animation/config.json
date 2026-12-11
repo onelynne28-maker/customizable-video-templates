@@ -1,0 +1,30 @@
+{
+  "recipient": "Dear Family",
+  "title": "Merry Christmas",
+  "greeting": "Together in love,\nthis Christmas and always.",
+  "signature": "With love, Alex",
+  "start": 11.1,
+  "photoCorners": [
+    [
+      128,
+      633
+    ],
+    [
+      486,
+      589
+    ],
+    [
+      206,
+      982
+    ],
+    [
+      573,
+      925
+    ]
+  ],
+  "textStart": 10.2,
+  "photo": "assets/photo.jpg",
+  "voice": null,
+  "bgm": "original",
+  "palette": "cream_gold"
+}

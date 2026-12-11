@@ -4,5 +4,11 @@
     "title": "圣诞花房的魔法回信",
     "path": "templates/christmas-glasshouse",
     "manifest": "templates/christmas-glasshouse/animation/template.json"
+  },
+  {
+    "id": "santa-gift-mishap",
+    "title": "圣诞老人的礼盒惊喜",
+    "path": "templates/santa-gift-mishap",
+    "manifest": "templates/santa-gift-mishap/animation/template.json"
   }
 ]

@@ -1,0 +1,198 @@
+{
+  "id": "santa-gift-mishap",
+  "price_spark": null,
+  "generation_cost_spark": 195,
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30
+  },
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/base.mp4",
+        "start": 0,
+        "dur": 15
+      }
+    ],
+    "variants": [
+      "base"
+    ],
+    "safe_zones": [
+      {
+        "id": "heading",
+        "rect": [
+          60,
+          80,
+          600,
+          320
+        ]
+      }
+    ]
+  },
+  "animation_layer": {
+    "palettes": {
+      "cream_gold": {
+        "head": "#fff3d6",
+        "ink": "#fff5e2",
+        "recipient": "#eee2c6"
+      }
+    },
+    "elements": [
+      {
+        "component": "perspective-photo",
+        "appear": 11.1,
+        "disappear": 15,
+        "file": "{photo}",
+        "fit": "contain",
+        "track": [
+          {
+            "time": 11.1,
+            "corners": [
+              [
+                128,
+                633
+              ],
+              [
+                486,
+                589
+              ],
+              [
+                206,
+                982
+              ],
+              [
+                573,
+                925
+              ]
+            ]
+          },
+          {
+            "time": 15,
+            "corners": [
+              [
+                128,
+                633
+              ],
+              [
+                486,
+                589
+              ],
+              [
+                206,
+                982
+              ],
+              [
+                573,
+                925
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "component": "centered-greeting",
+        "appear": 10.2,
+        "disappear": 15,
+        "rect": [
+          60,
+          80,
+          600,
+          320
+        ],
+        "lines": [
+          "{recipient}",
+          "{title}",
+          "{greeting}",
+          "{signature}"
+        ],
+        "font_files": [
+          "animation/fonts/GreatVibes-Regular.ttf",
+          "animation/fonts/LibreBaskerville.ttf"
+        ]
+      },
+      {
+        "component": "transparent-gradient",
+        "appear": 10,
+        "disappear": 15,
+        "rect": [
+          0,
+          0,
+          720,
+          600
+        ],
+        "opacity": 0.48
+      }
+    ]
+  },
+  "audio_layer": {
+    "original": {
+      "file": "audio/original.m4a",
+      "start": 0,
+      "preserve": true
+    },
+    "bgm": {
+      "default": "original"
+    },
+    "sfx": [],
+    "voice": {
+      "at": 10,
+      "max": 5,
+      "duck_bgm_db": -10,
+      "extend_tail": false,
+      "supported_by_renderer": false
+    }
+  },
+  "order_form": [
+    {
+      "key": "recipient",
+      "type": "text",
+      "max": 24,
+      "required": true
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "max": 24,
+      "required": true
+    },
+    {
+      "key": "greeting",
+      "type": "text",
+      "max": 64,
+      "required": true
+    },
+    {
+      "key": "signature",
+      "type": "text",
+      "max": 24,
+      "required": true
+    },
+    {
+      "key": "photo",
+      "type": "image",
+      "required": true
+    },
+    {
+      "key": "palette",
+      "options": [
+        "cream_gold"
+      ]
+    },
+    {
+      "key": "bgm",
+      "options": [
+        "original"
+      ]
+    }
+  ],
+  "qc": [
+    "30 fps",
+    "15 seconds",
+    "one audio track",
+    "original audio packets preserved",
+    "full photo visible",
+    "centered text",
+    "photo reveals after flap clears"
+  ]
+}

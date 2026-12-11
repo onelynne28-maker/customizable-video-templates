@@ -1,0 +1,15 @@
+{
+  "fps": 30,
+  "dimensions": [
+    720,
+    1280
+  ],
+  "duration_seconds": 15.041,
+  "audio_tracks": 1,
+  "original_audio_packet_sha256": "30e35eee4bb5829dca2ea203e4248208e76a03061d0c4abd64afaca1e645a461",
+  "sample_audio_packet_sha256": "30e35eee4bb5829dca2ea203e4248208e76a03061d0c4abd64afaca1e645a461",
+  "fonts": "SIL OFL bundled",
+  "photo": "contain, full photo",
+  "review": "cover and transition visually checked",
+  "duration_note": "Original audio tail preserved; nominal video 15s"
+}
