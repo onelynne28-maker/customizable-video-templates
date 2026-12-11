@@ -28,5 +28,11 @@
     "title": "圣诞礼盒里的祝福信",
     "path": "templates/christmas-gift-letter",
     "manifest": "templates/christmas-gift-letter/animation/template.json"
+  },
+  {
+    "id": "santa-forest-letter",
+    "title": "雪林里的圣诞来信",
+    "path": "templates/santa-forest-letter",
+    "manifest": "templates/santa-forest-letter/animation/template.json"
   }
 ]

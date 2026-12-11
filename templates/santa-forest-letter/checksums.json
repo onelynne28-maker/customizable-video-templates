@@ -1,0 +1,20 @@
+{
+  "METHOD.md": "f42210f7b2402e20e7b112a011a4bffa3799451a2efaa076ef59d9f163a2ef1c",
+  "requirements.txt": "9cef8801fdb6aa0f8d56f70a1dbcfb9ef2c613b3f74e6fefdc2e75e78b8b80a3",
+  "render.py": "879e4b27b6d542ebf5ebcb13b833e0cabe83c0a239d47c9b152865f26b262001",
+  "config.json": "688106fdccf6be0b7bc34370e91632d1ef8bd623e0018e04316bb0b8e20ed2d5",
+  "README.md": "b81eb81ef96628061fdf7045d0b21c148843170a2ce1a6bc2863c3f0d46860a3",
+  "video/base-with-audio.mp4": "c0f2b0c092338f9efb8ddbcdf3abdeb4b81760da6bc2620f90949d6bf4e1092c",
+  "video/base.mp4": "30d7ddc15158c8e6c414da15ed8059d4b2d1dbb1b24665dee9a157578eb9b86e",
+  "animation/template.json": "fa6aea6173ab25dd0b49a36a371a08abc5bcc19b5c891744096ef4cc0cdcc796",
+  "animation/letter-track.json": "64db06eaa9e5c25cda8aa7831fbae4329965fa129aba91d78e4b61fd9c63b942",
+  "animation/fonts/GreatVibes-OFL.txt": "61093a21f5e63dedf54222b3c09997e54c0fe43e3851d21386e02ddcbc246d49",
+  "animation/fonts/LibreBaskerville.ttf": "05a95421961341c5b2556285e8415df9db27dab4f4abe22b446b3c6a8b916c5d",
+  "animation/fonts/LibreBaskerville-OFL.txt": "3624eddd4c8f8a908130a417ae7cd089c9da69899c4e0ca1a5217d0a6fae16fd",
+  "animation/fonts/GreatVibes-Regular.ttf": "8d509802186f1b51572531ecf313e8098f9a5bfdfaca93f0c9b34467f9982d15",
+  "audio/generated.m4a": "c9632dd68f3a5391bcbbc4d4d4623945e51fbda912fd3d19817c2923a1998ba5",
+  "preview/sample.mp4": "82929a9c8ac489b15c0d9cd68652a5930608e0c13bd100debc2fbecfe2d629a3",
+  "preview/layout.png": "e6adf684ebe4c5906b22576aa8e4712387838a894266691acc249230087a66ac",
+  "preview/timeline.png": "815eba73c75188dfba30f90378b23a5598e271cba769332712e829931948905b",
+  "preview/cover.jpg": "cc8144fe8650e244d914b962762bca7e586a6e62f12b529f81ddb8301e87cf4e"
+}

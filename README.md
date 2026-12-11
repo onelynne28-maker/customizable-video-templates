@@ -24,3 +24,9 @@
 [模板说明](templates/christmas-balloon-burst/README.md) · [有声样片](templates/christmas-balloon-burst/preview/sample.mp4)
 
 ![圣诞气球树样片](templates/christmas-balloon-burst/preview/sample.gif)
+
+## 雪林里的圣诞来信
+
+[模板说明](templates/santa-forest-letter/README.md) · [样片](templates/santa-forest-letter/preview/sample.mp4) · [配置](templates/santa-forest-letter/config.json)
+
+720×1280 / 30fps / 15秒；圣诞老人、松鼠开盒与分段显现的个性化来信，含独立生成音轨。
