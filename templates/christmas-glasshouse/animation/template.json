@@ -1,0 +1,220 @@
+{
+  "id": "christmas-glasshouse",
+  "price_spark": null,
+  "generation_cost_spark": 195,
+  "pricing_note": "历史底片生成成本；单次用户定制售价待商家设置，不再次调用视频模型。",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": 15
+  },
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/base.mp4",
+        "start": 0,
+        "dur": 15
+      }
+    ],
+    "variants": [
+      "base"
+    ],
+    "safe_zones": [
+      {
+        "id": "letter",
+        "rect": [
+          72,
+          153,
+          576,
+          921
+        ],
+        "start": 10.75,
+        "end": 15
+      }
+    ]
+  },
+  "animation_layer": {
+    "config": "animation/config.json",
+    "renderer": "animation/render.py",
+    "palettes": {
+      "classic": {
+        "gold": "#b49a60",
+        "red": "#8b3037",
+        "ink": "#345b48"
+      },
+      "frost": {
+        "gold": "#9aaec2",
+        "red": "#596c92",
+        "ink": "#30475b"
+      },
+      "berry": {
+        "gold": "#c49c68",
+        "red": "#972e48",
+        "ink": "#4c5141"
+      }
+    },
+    "elements": [
+      {
+        "component": "christmas-letter",
+        "appear": 10.75,
+        "fade_duration": 0.65,
+        "rect": [
+          72,
+          153,
+          576,
+          921
+        ],
+        "fields": [
+          "recipient",
+          "line1",
+          "line2",
+          "sign",
+          "date",
+          "title",
+          "salutation"
+        ]
+      },
+      {
+        "component": "typewriter",
+        "appear": 11.4,
+        "complete": 13.3
+      },
+      {
+        "component": "wide-polaroid",
+        "appear": 13,
+        "complete": 13.65,
+        "fields": [
+          "photo",
+          "caption"
+        ]
+      }
+    ]
+  },
+  "audio_layer": {
+    "bgm": {
+      "default": "audio/happywan-original.m4a",
+      "library_id": null,
+      "options": [
+        "original",
+        "upload",
+        "none"
+      ],
+      "rights": "HappyWan随原视频生成的混合BGM和音效；用户指定保留。商业及多客户模板交付授权尚未单独确认。"
+    },
+    "sfx": [
+      {
+        "file": "audio/sfx/magic-chime.wav",
+        "at": 6.5,
+        "license": "CC0-1.0",
+        "enabled_by_default": false
+      }
+    ],
+    "voice": {
+      "at": 11,
+      "max": 4,
+      "duck_bgm": "sidechaincompress",
+      "extend_tail": false
+    },
+    "original_audio": {
+      "file": "audio/happywan-original.m4a",
+      "contains": [
+        "bgm",
+        "sfx"
+      ],
+      "separable": false
+    }
+  },
+  "order_form": [
+    {
+      "key": "recipient",
+      "type": "text",
+      "max": 16,
+      "required": true
+    },
+    {
+      "key": "line1",
+      "type": "text",
+      "max": 64,
+      "required": true
+    },
+    {
+      "key": "line2",
+      "type": "text",
+      "max": 64,
+      "required": true
+    },
+    {
+      "key": "sign",
+      "type": "text",
+      "max": 18,
+      "required": true
+    },
+    {
+      "key": "salutation",
+      "type": "text",
+      "max": 26,
+      "required": true
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "max": 24,
+      "required": true
+    },
+    {
+      "key": "kicker",
+      "type": "text",
+      "max": 30,
+      "required": true
+    },
+    {
+      "key": "date",
+      "type": "text",
+      "max": 30,
+      "required": true
+    },
+    {
+      "key": "caption",
+      "type": "text",
+      "max": 36,
+      "required": true
+    },
+    {
+      "key": "photo",
+      "type": "image",
+      "required": true
+    },
+    {
+      "key": "palette",
+      "options": [
+        "classic",
+        "frost",
+        "berry"
+      ]
+    },
+    {
+      "key": "voice",
+      "type": "audio",
+      "max_sec": 4,
+      "required": false
+    },
+    {
+      "key": "bgm",
+      "type": "audio",
+      "required": false,
+      "options": [
+        "upload",
+        "none"
+      ]
+    }
+  ],
+  "qc": [
+    "text_fits",
+    "safe_zone",
+    "single_audio_track",
+    "duration_15",
+    "fps_30",
+    "no_model_audio"
+  ]
+}

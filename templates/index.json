@@ -1,0 +1,8 @@
+[
+  {
+    "id": "christmas-glasshouse",
+    "title": "圣诞花房的魔法回信",
+    "path": "templates/christmas-glasshouse",
+    "manifest": "templates/christmas-glasshouse/animation/template.json"
+  }
+]

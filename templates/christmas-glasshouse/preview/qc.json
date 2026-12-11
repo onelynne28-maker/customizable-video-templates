@@ -1,0 +1,18 @@
+{
+  "video/base.mp4": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": "15.034000",
+    "audio_tracks": 0
+  },
+  "preview/sample.mp4": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": "15.000000",
+    "audio_tracks": 1
+  },
+  "visual": "Stationery typography inspected: no clipping. Overlay fixed rect follows designed placement; background not re-generated.",
+  "default_audio": "HappyWan original mixed BGM/SFX; commercial rights unconfirmed; user requested retention"
+}
