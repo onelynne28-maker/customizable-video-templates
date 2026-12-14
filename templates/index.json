@@ -34,5 +34,11 @@
     "title": "雪林里的圣诞来信",
     "path": "templates/santa-forest-letter",
     "manifest": "templates/santa-forest-letter/animation/template.json"
+  },
+  {
+    "id": "paper-christmas-theatre",
+    "title": "纸偶圣诞剧场·一封给你的信",
+    "path": "templates/paper-christmas-theatre",
+    "manifest": "templates/paper-christmas-theatre/animation/template.json"
   }
 ]

@@ -43,3 +43,11 @@
 ![圣诞礼盒祝福信动态预览](templates/christmas-gift-letter/preview/preview.gif)
 
 动图为静音预览；原音频完整保留在有声样片及独立音频文件中。
+
+## 纸偶圣诞剧场·一封给你的信
+
+全代码舞台与纸偶机关，14秒，720×1280 / 30fps。信封展开、卡片翻页、星光点灯、分段祝福；独立ElevenLabs配乐。
+
+[模板说明](templates/paper-christmas-theatre/README.md) · [有声样片](templates/paper-christmas-theatre/preview/sample.mp4) · [定制配置](templates/paper-christmas-theatre/animation/config.json)
+
+![纸偶圣诞剧场预览](templates/paper-christmas-theatre/preview/sample.gif)

@@ -1,0 +1,129 @@
+{
+  "id": "paper-christmas-theatre",
+  "name": "A Christmas Letter, Just for You",
+  "name_zh": "迟到的一封圣诞信",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "duration": 14,
+  "config": "animation/config.json",
+  "fields": [
+    "title",
+    "recipient",
+    "line1",
+    "line2",
+    "signature"
+  ],
+  "entry": "stage.html",
+  "render": "node render.cjs",
+  "audio": {
+    "file": "audio/music-14s.mp3",
+    "original": "audio/music-original.mp3",
+    "provider": "ElevenLabs",
+    "model": "music_v2",
+    "via": "SolGrid",
+    "generation_cost_spark": 4.55,
+    "requested_seconds": 14,
+    "returned_seconds": 15.04653061,
+    "processing": "trim to14s and fade out final1s"
+  },
+  "sample": "preview/sample.mp4",
+  "cover": "preview/cover.jpg",
+  "implementation": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "high"
+  },
+  "price_spark": null,
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": 14
+  },
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/base.mp4",
+        "start": 0,
+        "dur": 14
+      }
+    ],
+    "type": "fully code-rendered; regenerate together with text from stage.html",
+    "safe_zones": [
+      {
+        "id": "letter",
+        "rect": [
+          120,
+          305,
+          480,
+          540
+        ]
+      }
+    ]
+  },
+  "animation_layer": {
+    "entry": "stage.html",
+    "elements": [
+      {
+        "component": "paper-puppet-theatre",
+        "fields": {
+          "title": "{title}",
+          "recipient": "{recipient}",
+          "line1": "{line1}",
+          "line2": "{line2}",
+          "signature": "{signature}"
+        },
+        "appear": 0,
+        "disappear": 14
+      }
+    ]
+  },
+  "audio_layer": {
+    "bgm": {
+      "file": "audio/music-14s.mp3",
+      "original": "audio/music-original.mp3",
+      "in_at": 0
+    },
+    "sfx": [],
+    "voice": null
+  },
+  "order_form": [
+    {
+      "key": "title",
+      "type": "text",
+      "required": true,
+      "max": 18
+    },
+    {
+      "key": "recipient",
+      "type": "text",
+      "required": true,
+      "max": 38
+    },
+    {
+      "key": "line1",
+      "type": "text",
+      "required": true,
+      "max": 38
+    },
+    {
+      "key": "line2",
+      "type": "text",
+      "required": true,
+      "max": 38
+    },
+    {
+      "key": "signature",
+      "type": "text",
+      "required": true,
+      "max": 38
+    }
+  ],
+  "qc": [
+    "14seconds",
+    "420frames",
+    "one audio track",
+    "text fits",
+    "all visuals code"
+  ]
+}
