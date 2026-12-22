@@ -40,5 +40,11 @@
     "title": "纸偶圣诞剧场·一封给你的信",
     "path": "templates/paper-christmas-theatre",
     "manifest": "templates/paper-christmas-theatre/animation/template.json"
+  },
+  {
+    "id": "new-year-one-little-spark",
+    "title": "一点星光·2027元旦祝福",
+    "path": "templates/new-year-one-little-spark",
+    "manifest": "templates/new-year-one-little-spark/animation/template.json"
   }
 ]

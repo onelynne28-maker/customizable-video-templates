@@ -1,0 +1,36 @@
+{
+  "id": "new-year-one-little-spark",
+  "title": "One Little Spark — Personalized New Year Greeting",
+  "description": "A golden spark lights up a snowy old town, midnight bells and spectacular fireworks reveal your personal New Year wishes.",
+  "price_spark": null,
+  "sample": "preview/sample.mp4",
+  "cover": "preview/cover.jpg",
+  "fixed": [
+    "2027",
+    "Happy New Year",
+    "gold script style",
+    "15-second duration",
+    "shared moving base"
+  ],
+  "order_fields": [
+    {
+      "key": "recipient",
+      "type": "text",
+      "max": 24,
+      "required": false
+    },
+    {
+      "key": "message_lines",
+      "type": "text_lines",
+      "max_lines": 2,
+      "max_per_line": 38,
+      "required": true
+    },
+    {
+      "key": "signature",
+      "type": "text",
+      "max": 28,
+      "required": false
+    }
+  ]
+}

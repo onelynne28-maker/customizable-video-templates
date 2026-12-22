@@ -1,0 +1,83 @@
+{
+  "runs": [
+    {
+      "runId": "01a29cc7-717e-7160-97c3-c39fa13a2dfe",
+      "provider": "bytedance",
+      "endpoint": "/v1/image/seedream-5.0-flash",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "2.34",
+        "currency": "Spark"
+      }
+    },
+    {
+      "runId": "01a29cf3-6b8e-770b-85c7-4ca1fc9c29fe",
+      "provider": "bytedance",
+      "endpoint": "/v1/image/seedream-5.0-flash",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "2.34",
+        "currency": "Spark"
+      }
+    },
+    {
+      "runId": "01a29d04-a8ea-7548-a87e-25af29f81a41",
+      "provider": "alibaba",
+      "endpoint": "/v1/video/happywan",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "195",
+        "currency": "Spark"
+      }
+    },
+    {
+      "runId": "01a29d14-5b1e-77b6-a277-c6379083afe5",
+      "provider": "elevenlabs",
+      "endpoint": "/v1/sound-generation",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "1.56",
+        "currency": "Spark"
+      }
+    },
+    {
+      "runId": "01a29d14-6dba-7434-a1b2-a36b3c51cf04",
+      "provider": "elevenlabs",
+      "endpoint": "/v1/sound-generation",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "1.56",
+        "currency": "Spark"
+      }
+    },
+    {
+      "runId": "01a29d14-7d0c-7333-933c-e40bac17c563",
+      "provider": "elevenlabs",
+      "endpoint": "/v1/sound-generation",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "0.78",
+        "currency": "Spark"
+      }
+    },
+    {
+      "runId": "01a29d14-8ea6-72f1-8d99-b08d17ecfc0a",
+      "provider": "elevenlabs",
+      "endpoint": "/v1/music",
+      "status": "COMPLETED",
+      "billingStatus": "SETTLED",
+      "cost": {
+        "value": "4.875",
+        "currency": "Spark"
+      }
+    }
+  ],
+  "total_spark": 208.455,
+  "resale_price_spark": null
+}

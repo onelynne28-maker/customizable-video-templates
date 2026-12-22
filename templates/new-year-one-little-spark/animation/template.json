@@ -1,0 +1,148 @@
+{
+  "id": "new-year-one-little-spark",
+  "title": "One Little Spark",
+  "status": "rendered",
+  "price_spark": null,
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_seconds": 15,
+    "total_frames": 450
+  },
+  "video_layer": {
+    "file": "video/base.mp4",
+    "asset_available": true,
+    "required": "A continuous moving text-free base plate, including the final 6 seconds.",
+    "safe_zones": [
+      {
+        "id": "night_sky",
+        "rect": [
+          72,
+          150,
+          576,
+          640
+        ],
+        "from": 9,
+        "to": 15
+      }
+    ],
+    "note": "Shared silent 15-second 30fps base. Central sky text placement is fixed; changing base requires recalibration."
+  },
+  "animation_layer": {
+    "palettes": {
+      "midnight_gold": {
+        "background": "#102C45",
+        "accent": "#E8C77A",
+        "text": "#FFF3D8"
+      }
+    },
+    "elements": [
+      {
+        "component": "year",
+        "appear": 9,
+        "hold_until": 15,
+        "editable": false,
+        "text": "2027"
+      },
+      {
+        "component": "single_line_title",
+        "appear": 9.1,
+        "hold_until": 15,
+        "editable": false,
+        "text": "Happy New Year"
+      },
+      {
+        "component": "recipient",
+        "field": "recipient",
+        "appear": 9.35,
+        "hold_until": 15
+      },
+      {
+        "component": "centered_message",
+        "field": "message_lines",
+        "appear": 9.55,
+        "hold_until": 15
+      },
+      {
+        "component": "signature",
+        "field": "signature",
+        "appear": 9.85,
+        "hold_until": 15
+      }
+    ],
+    "readability": "A soft transparent midnight-blue gradient only when required by measured background contrast; no opaque subtitle panel."
+  },
+  "audio_layer": {
+    "status": "mixed",
+    "bgm": {
+      "file": "audio/music.mp3",
+      "library_id": null
+    },
+    "sfx": [
+      {
+        "file": "audio/sfx/bell.mp3",
+        "at": 4.8,
+        "volume": 0.65
+      },
+      {
+        "file": "audio/sfx/bell.mp3",
+        "at": 9,
+        "volume": 0.1
+      },
+      {
+        "file": "audio/sfx/fireworks.mp3",
+        "at": 6.2,
+        "volume": 0.38
+      },
+      {
+        "file": "audio/sfx/air.mp3",
+        "at": 0,
+        "volume": 0.22
+      }
+    ],
+    "voice": {
+      "at": 9,
+      "max_seconds": 5,
+      "duck_bgm_db": -10
+    },
+    "output_audio_tracks": 1,
+    "default_mix": "audio/final-mix.wav"
+  },
+  "order_form": [
+    {
+      "key": "recipient",
+      "type": "text",
+      "max": 24,
+      "required": false
+    },
+    {
+      "key": "message_lines",
+      "type": "text_lines",
+      "max_lines": 2,
+      "max_per_line": 38,
+      "required": true
+    },
+    {
+      "key": "signature",
+      "type": "text",
+      "max": 28,
+      "required": false
+    }
+  ],
+  "qc": [
+    "Verify total duration 15 seconds, exactly 450 frames, 720x1280, 30fps; code overlay is included in that duration.",
+    "Measure actual rendered text widths and safe-zone fit; character limits are provisional.",
+    "Verify final 6 seconds contain continuous background motion.",
+    "Verify clock-hand overlay and any needed tracking against actual footage.",
+    "Verify one mixed audio stream and bundled font/audio licenses."
+  ],
+  "renderer": "animation/render.py",
+  "fixed_title": {
+    "year": "2027",
+    "title": "Happy New Year",
+    "editable": false,
+    "font": "GreatVibes-Regular.ttf",
+    "effect": "gold glow and pulsing star glints"
+  }
+}
