@@ -1,7 +1,7 @@
 {
   "LICENSES.md": "8f471f89013294cbbb19c3aa0c19957bcc3ba20f41ccf5f3195556202a6b6871",
   "METHOD.md": "f42210f7b2402e20e7b112a011a4bffa3799451a2efaa076ef59d9f163a2ef1c",
-  "README.md": "220e64f334d51c65cb107c26d4f0f13243cd5a39e86996e86e9d85e178687ed4",
+  "README.md": "e6bab76827bda9e7c0bcb5a1684ef2bc9af6ce0136e033704a6a262fa5e48df0",
   "animation/README.md": "50589223a7dd77149de72380edbe560ca5f3f3c8a0fa6934c9ff21b36616a670",
   "animation/config.json": "5dcbc567defbed7908006a08d9095d2536ff7bfd898e6a232867519f371a3198",
   "animation/fonts/GreatVibes-Regular.ttf": "8d509802186f1b51572531ecf313e8098f9a5bfdfaca93f0c9b34467f9982d15",
@@ -25,5 +25,6 @@
   "preview/timeline.png": "7721ea244cb9cde8857008669e807001327a39a18cc8e4be0cc838d5ffacd2b5",
   "preview/timeline.svg": "731f3f590e489e2c3b69b993a687545061b37cf29db61ac2c4e1aaccf8d5f9c0",
   "records/production-costs.json": "7b21fa11c024b441a3e2a062d18f034143207f2b237f0127e07b3be961ea031b",
-  "video/base.mp4": "3da97f0c5ef8a35220450d3c9293193197b433e85dab786af8ce94bd239c889b"
+  "video/base.mp4": "3da97f0c5ef8a35220450d3c9293193197b433e85dab786af8ce94bd239c889b",
+  "preview/sample.gif": "5fdf971b719646e1bef5a0be1687c04291b54cce86cc856fb454d65e2dc80866"
 }

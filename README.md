@@ -51,3 +51,13 @@
 [模板说明](templates/paper-christmas-theatre/README.md) · [有声样片](templates/paper-christmas-theatre/preview/sample.mp4) · [定制配置](templates/paper-christmas-theatre/animation/config.json)
 
 ![纸偶圣诞剧场预览](templates/paper-christmas-theatre/preview/sample.gif)
+
+## 一点星光·2027元旦祝福
+
+金光穿梭节日雪街，钟楼午夜与壮观烟花迎接新年。15秒，720×1280 / 30fps；固定金色发光花体“2027 / Happy New Year”，姓名、祝福和署名可定制。含卡点钟声、写实烟花音效及独立配乐。
+
+[模板说明](templates/new-year-one-little-spark/README.md) · [有声样片](templates/new-year-one-little-spark/preview/sample.mp4) · [定制配置](templates/new-year-one-little-spark/animation/config.json)
+
+![2027元旦祝福动态预览](templates/new-year-one-little-spark/preview/sample.gif)
+
+动图为静音循环预览，点击“有声样片”播放完整声音。
