@@ -102,8 +102,8 @@
       }
     ],
     "voice": {
-      "at": 9,
-      "max_seconds": 5,
+      "at": 7,
+      "max_seconds": 8,
       "duck_bgm_db": -10
     },
     "output_audio_tracks": 1,
@@ -127,6 +127,12 @@
       "key": "signature",
       "type": "text",
       "max": 28,
+      "required": false
+    },
+    {
+      "key": "voice",
+      "type": "audio",
+      "max_seconds": 8,
       "required": false
     }
   ],
