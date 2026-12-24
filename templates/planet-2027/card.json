@@ -11,8 +11,8 @@
   ],
   "base": {
     "video": "video/base.mp4",
-    "audio": "audio/background.m4a",
-    "hold": 0.6
+    "audio": "audio/final.mp3",
+    "hold": 0
   },
   "end": 14.8,
   "credits": {
@@ -103,12 +103,15 @@
     "max": 5
   },
   "layers": [
+    { "type": "text", "text": "HAPPY NEW YEAR", "box": [190, 317, 340, 55], "size": 24, "lines": 1, "color": "#dcc49b", "in": { "kind": "fade", "at": 9, "for": 0.5 } },
+    { "type": "text", "text": "2027", "box": [135, 435, 450, 125], "size": 126, "lines": 1, "color": "#f6e6c6", "in": { "kind": "fade", "at": 9, "for": 0.5 } },
+    { "type": "text", "text": "A new chapter.", "box": [145, 596, 430, 72], "size": 52, "lines": 1, "color": "#fff0d3", "in": { "kind": "fade", "at": 9.1, "for": 0.5 } },
     {
       "type": "text",
       "text": "2026",
       "box": [
         20,
-        885,
+        1185,
         230,
         80
       ],
@@ -130,7 +133,7 @@
       "text": "2027",
       "box": [
         471,
-        118,
+        205,
         202,
         70
       ],
@@ -152,13 +155,13 @@
       "text": "{to|dear}",
       "box": [
         103,
-        267,
+        745,
         515,
         71
       ],
       "size": 46,
       "lines": 1,
-      "color": "#705029",
+      "color": "#e8d3ab",
       "in": {
         "kind": "fade",
         "at": 9.1,
@@ -170,12 +173,12 @@
       "text": "{msg}",
       "box": [
         115,
-        348,
+        820,
         490,
         154
       ],
       "size": 40,
-      "color": "#513b26",
+      "color": "#f2e8d7",
       "in": {
         "kind": "fade",
         "at": 9.7,
@@ -187,13 +190,13 @@
       "text": "{sign}",
       "box": [
         125,
-        518,
+        1000,
         473,
         73
       ],
       "size": 38,
       "lines": 1,
-      "color": "#705029",
+      "color": "#dfc095",
       "in": {
         "kind": "fade",
         "at": 10.3,
