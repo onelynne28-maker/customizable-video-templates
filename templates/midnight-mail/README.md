@@ -5,7 +5,7 @@
 - 竖屏 9:16；源片 1080×1920、30 fps，14.533 秒；网站候选样片 720×1280 H.264/AAC。
 - 用户可定制收件人、祝福、署名、照片、字体、相框及最长 5 秒的录音。
 - 默认标价 50 Spark；未正式上线。
-![午夜来信动态预览](preview/sample.gif)
+![午夜来信封面预览](preview/cover.jpg)
 
 - [有声样片](preview/sample.mp4) · [封面](preview/cover.jpg) · [正式工具包配置](card.json) · [兼容候选 ZIP](release/midnight-mail-candidate.zip)
 - 素材保留原片声音，未新增音频模型。
