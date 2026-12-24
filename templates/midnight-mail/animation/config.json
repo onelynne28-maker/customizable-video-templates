@@ -3,5 +3,13 @@
   "message": "May 2027 bring you little joys, big adventures, and all the warmth you deserve.",
   "signature": "With love, Alex",
   "language": "en",
-  "voice": null
+  "voice": null,
+  "photo": "../preview/photo.jpg",
+  "photo_box": [
+    70,
+    228,
+    650,
+    365
+  ],
+  "frame": "paper"
 }

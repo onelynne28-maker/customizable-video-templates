@@ -19,7 +19,8 @@
     "editable": [
       "recipient",
       "message",
-      "signature"
+      "signature",
+      "photo"
     ]
   },
   "audio_layer": {
@@ -48,6 +49,16 @@
       "type": "audio",
       "max_seconds": 8,
       "required": false
+    },
+    {
+      "key": "photo",
+      "type": "image",
+      "required": false,
+      "controls": [
+        "replacement",
+        "photo_box",
+        "frame"
+      ]
     }
   ],
   "price_spark": null

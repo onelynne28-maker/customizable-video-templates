@@ -3,6 +3,10 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');const configPath=path.resolve(process.argv[2]||path.join(root,'animation/config.json'));const cfg=JSON.parse(fs.readFileSync(configPath));const scene=JSON.parse(fs.readFileSync(path.join(root,'animation/scene.json')));const limits={recipient:20,message:110,signature:24};
 for(const [key,limit] of Object.entries(limits)){if(typeof cfg[key]!=='string'||!cfg[key].trim()||cfg[key].length>limit)throw Error(`${key}: required text, maximum ${limit} characters`)}
 for(const [key,input] of [['to','recipient'],['msg','message'],['sign','signature']]){delete scene.fields[key].wishes;scene.fields[key].example={zh:cfg[input],en:cfg[input]};}
+if(cfg.photo){const photo=path.resolve(path.dirname(configPath),cfg.photo);if(!fs.existsSync(photo))throw Error('Photo file missing');const target=path.join(root,'animation/user-photo'+path.extname(photo).toLowerCase());fs.copyFileSync(photo,target);scene.fields.photo.sample=path.relative(root,target);}else delete scene.fields.photo;
+scene.frames=[cfg.frame||'paper'];
+const paper=scene.layers.find(l=>l.type==='group');const photoLayer=paper.layers.find(l=>l.type==='photo');if(cfg.photo_box){if(!Array.isArray(cfg.photo_box)||cfg.photo_box.length!==4||cfg.photo_box.some(x=>!Number.isFinite(x)))throw Error('photo_box must be [x,y,width,height]');const [x,y,w,h]=cfg.photo_box;if(w<=0||h<=0||x<0||y<220||x+w>790||y+h>610)throw Error('Photo must stay within letter photo region (y 220-610)');photoLayer.box=cfg.photo_box;}
+if(!['none','paper','gold','polaroid'].includes(cfg.frame||'paper'))throw Error('Unsupported photo frame');
 fs.writeFileSync(path.join(root,'card.json'),JSON.stringify(scene,null,2));
 const run=(cmd,args)=>{const p=spawnSync(cmd,args,{stdio:'inherit'});if(p.status)throw Error(`${cmd} failed`)};
 run('node',[path.join(root,'animation/runtime/scripts/card.mjs'),'check',root]);const sample=path.join(root,'preview/custom.mp4');

@@ -7,7 +7,8 @@
   "editable": [
     "recipient",
     "message",
-    "signature"
+    "signature",
+    "photo"
   ],
   "voice_max_seconds": 8
 }

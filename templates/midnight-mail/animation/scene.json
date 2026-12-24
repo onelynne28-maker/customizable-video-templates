@@ -71,13 +71,29 @@
       },
       "max": 24,
       "required": true
+    },
+    "photo": {
+      "type": "photo",
+      "label": {
+        "zh": "照片",
+        "en": "Photo"
+      },
+      "sample": "preview/photo.jpg",
+      "required": false,
+      "tone": {
+        "paper": "#fff8e7",
+        "ink": "#5a2428"
+      }
     }
   },
   "fonts": {
     "default": "elegant"
   },
   "frames": [
-    "none"
+    "none",
+    "paper",
+    "gold",
+    "polaroid"
   ],
   "steps": [
     {
@@ -97,6 +113,15 @@
       "title": {
         "zh": "说一句新年祝福",
         "en": "Write a New Year wish"
+      }
+    },
+    {
+      "fill": [
+        "photo"
+      ],
+      "title": {
+        "zh": "留下一份美好回忆",
+        "en": "Add a favourite memory"
       }
     },
     {
@@ -244,15 +269,32 @@
           "follow": true
         },
         {
+          "type": "photo",
+          "box": [
+            70,
+            228,
+            650,
+            365
+          ],
+          "paper": {
+            "color": "#fffcef",
+            "side": 8,
+            "bottom": 8,
+            "radius": 0,
+            "stroke": "#cba566",
+            "width": 1
+          }
+        },
+        {
           "type": "text",
           "text": "{msg}",
           "box": [
-            65,
-            265,
-            660,
-            460
+            60,
+            625,
+            670,
+            218
           ],
-          "size": 54,
+          "size": 46,
           "align": "center",
           "color": "#5a2428",
           "font": "serif",
