@@ -18,6 +18,14 @@
 
 本仓库为私人仓库。各模板素材的具体授权以其独立说明为准；不作统一公共授权。
 
+## 来自 2027 的星际祝福
+
+从 2026 星球驶向 2027 星球，最后展开可填写的星际祝福。15 秒、720×1280、30fps。
+
+![来自 2027 的星际祝福排版预览](templates/planet-2027/preview/sheet.jpg)
+
+[播放样片](templates/planet-2027/preview/sample.mp4) · [模板说明](templates/planet-2027/README.md) · [下载网页上架包](templates/planet-2027/package/planet-2027.zip)
+
 ## 圣诞气球树的快递惊喜
 
 [模板说明](templates/christmas-balloon-burst/README.md) · [有声样片](templates/christmas-balloon-burst/preview/sample.mp4)
