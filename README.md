@@ -71,3 +71,12 @@
 [模板说明](templates/midnight-mail/README.md) · [有声样片](templates/midnight-mail/preview/sample.mp4) · [封面](templates/midnight-mail/preview/cover.jpg) · [配置](templates/midnight-mail/card.json) · [候选上架包](templates/midnight-mail/release/midnight-mail-candidate.zip) · [验收记录](templates/midnight-mail/QA.md)
 
 动图为静音循环预览，点击“有声样片”播放完整声音。当前为候选包，正式 Chrome pack 复验尚待完成。
+
+
+## 小猫新年舞会 · Dancing Cats New Year
+
+小猫在雪夜舞台跳舞，最后递出可填写的祝福卡。10秒、720×1280、30fps。
+
+![小猫新年舞会动态预览](templates/new-year-cat/preview/sample.gif)
+
+[模板说明](templates/new-year-cat/README.md) · [有声样片](templates/new-year-cat/preview/sample.mp4) · [封面](templates/new-year-cat/preview/cover.jpg) · [网页模板 ZIP](templates/new-year-cat/dist/new-year-cat.zip)
