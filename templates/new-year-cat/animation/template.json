@@ -1,0 +1,115 @@
+{
+  "id": "new-year-cat",
+  "price_spark": 50,
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30
+  },
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/dance.mp4",
+        "start": 0,
+        "dur": 8,
+        "source_start": 0
+      },
+      {
+        "file": "video/card.mp4",
+        "start": 8,
+        "dur": 4,
+        "source_start": 0
+      }
+    ],
+    "variants": [],
+    "safe_zones": [
+      {
+        "id": "card",
+        "rect": [
+          118,
+          780,
+          498,
+          294
+        ]
+      }
+    ]
+  },
+  "animation_layer": {
+    "elements": [
+      {
+        "component": "fixed-title",
+        "file": "animation/title.png",
+        "appear": 1.15,
+        "fade_sec": 0.25,
+        "editable": false
+      },
+      {
+        "component": "handwritten-note",
+        "appear": 10.45,
+        "fade_sec": 0.3,
+        "corners": [
+          [
+            118,
+            795
+          ],
+          [
+            600,
+            780
+          ],
+          [
+            616,
+            1060
+          ],
+          [
+            119,
+            1074
+          ]
+        ],
+        "lines": [
+          "To {recipient}",
+          "{greeting}"
+        ],
+        "font": "animation/fonts/PatrickHand.ttf",
+        "motion": "fixed raster; opacity only"
+      }
+    ]
+  },
+  "audio_layer": {
+    "bgm": {
+      "default": null,
+      "selection_required_before_platform_listing": true
+    },
+    "sfx": [],
+    "voice": {
+      "at": 10.45,
+      "max": 8,
+      "duck_bgm_db": -10,
+      "extend_tail": true
+    }
+  },
+  "order_form": [
+    {
+      "key": "recipient",
+      "max": 20,
+      "required": true
+    },
+    {
+      "key": "greeting",
+      "max": 60,
+      "required": true
+    },
+    {
+      "key": "voice",
+      "type": "audio",
+      "max_sec": 8,
+      "required": false
+    }
+  ],
+  "qc": [
+    "no baked personalized text in video",
+    "fixed ink position",
+    "one audio track",
+    "voice <=8s",
+    "tail extends to voice end"
+  ]
+}
