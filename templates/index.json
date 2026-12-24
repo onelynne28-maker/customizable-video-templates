@@ -22,5 +22,35 @@
     "title": "圣诞气球树的快递惊喜",
     "path": "templates/christmas-balloon-burst",
     "manifest": "templates/christmas-balloon-burst/animation/template.json"
+  },
+  {
+    "id": "christmas-gift-letter",
+    "title": "圣诞礼盒里的祝福信",
+    "path": "templates/christmas-gift-letter",
+    "manifest": "templates/christmas-gift-letter/animation/template.json"
+  },
+  {
+    "id": "santa-forest-letter",
+    "title": "雪林里的圣诞来信",
+    "path": "templates/santa-forest-letter",
+    "manifest": "templates/santa-forest-letter/animation/template.json"
+  },
+  {
+    "id": "paper-christmas-theatre",
+    "title": "纸偶圣诞剧场·一封给你的信",
+    "path": "templates/paper-christmas-theatre",
+    "manifest": "templates/paper-christmas-theatre/animation/template.json"
+  },
+  {
+    "id": "new-year-one-little-spark",
+    "title": "一点星光·2027元旦祝福",
+    "path": "templates/new-year-one-little-spark",
+    "manifest": "templates/new-year-one-little-spark/animation/template.json"
+  },
+  {
+    "id": "midnight-mail",
+    "title": "午夜来信 · Midnight Mail",
+    "path": "templates/midnight-mail",
+    "manifest": "templates/midnight-mail/card.json"
   }
 ]

@@ -1,0 +1,332 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Script;src:url(fonts/GreatVibes-Regular.ttf)}
+@font-face{font-family:Book;src:url(fonts/LibreBaskerville.ttf)}
+body{margin:0;background:#12172b;text-align:center}canvas{height:100vh}
+</style><canvas width="720" height="1280"></canvas><script>
+const c=document.querySelector('canvas').getContext('2d'),C='#fff2d3',G='#dbab5b',N='#10213b',R='#992339',P='#18534c',D='#561328',W='#fffcf1'
+const {sin,cos,PI}=Math
+function at(x,y,a,f){c.save();c.translate(x,y);c.rotate(a);f();c.restore()}
+function fill(k){c.fillStyle=k;c.fill()}
+function box(x,y,w,h,k,r=0){c.beginPath();c.roundRect(x,y,w,h,r);fill(k)}
+function oval(x,y,w,h,k){c.beginPath();c.ellipse(x,y,w,h,0,0,7);fill(k)}
+function path(v,k,w){c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);if(w){c.strokeStyle=k;c.lineWidth=w;c.stroke()}else fill(k)}
+function star(x,y,r,k,n=5){let v=[];for(let i=0;i<n*2;i++){let a=i*PI/n,b=i%2?r*(n==4?.23:.49):r;v.push(x+b*sin(a),y-b*cos(a))}path(v,k)}
+function shadow(b=0){c.shadowColor='#10081766';c.shadowBlur=b;c.shadowOffsetY=b*.6;c.shadowOffsetX=b*.23}
+function glow(x,y,r){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#ffdb7d99');g.addColorStop(1,'#ffb64900');oval(x,y,r,r,g)}
+function type(s,x,y,z,k,f='Book',max=470){c.font=z+'px '+f;z*=Math.min(1,max/c.measureText(s).width);c.font=z+'px '+f;c.textAlign='center';c.fillStyle=k;c.fillText(s,x,y)}
+let seed=52,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+let paper=document.createElement('canvas');paper.width=720;paper.height=1280
+let pc=paper.getContext('2d'),im=pc.createImageData(720,1280)
+for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=rand()>.5?255:0;im.data[i+3]=rand()*19}pc.putImageData(im,0,0)
+function ink(d,k,w){let p=new Path2D(d);if(w){c.strokeStyle=k;c.lineWidth=w;c.stroke(p)}else{c.fillStyle=k;c.fill(p)}}
+function grad(x,y,u,v,...ks){let g=c.createLinearGradient(x,y,u,v);ks.forEach((k,i)=>g.addColorStop(i/(ks.length-1),k));return g}
+function edge(x,y,w,h,r,k,b){c.beginPath();c.roundRect(x,y,w,h,r);c.strokeStyle=k;c.lineWidth=b;c.stroke()}
+function alpha(v,f){c.save();c.globalAlpha*=Math.min(1,Math.max(0,v));f();c.restore()}
+function pin(x,y,r=6){oval(x,y+1,r+1,r+1,'#673629');oval(x,y,r,r,grad(x-r,y-r,x+r,y+r,'#ffe5a5','#cf8a37','#8d491d'));oval(x-1.5,y-2,r*.32,r*.26,C)}
+function foil(x,y,r){let a=grad(x-r,y-r,x+r,y+r,'#c78232','#fff1aa','#d49535');star(x,y,r,a);path([x,y-r,x,y,x+r*.95,y-.31*r,x,y,x-r*.58,y+.81*r],'#ac5d33aa',1.3)}
+function crystal(x,y,r,k,w=1.6){for(let i=0;i<6;i++)at(x,y,i*PI/3,()=>{path([0,0,0,-r],k,w);path([-.21*r,-.82*r,0,-.6*r,.21*r,-.82*r],k,w)})}
+function holly(x,y,s=1){at(x,y,0,()=>{
+ c.scale(s,s)
+ for(let f of [-1,1])at(0,0,0,()=>{
+  c.scale(f,1)
+  ink("M4 -2 Q53 -15 90 1",P,2)
+  for(let i=0;i<4;i++)for(let q of [-1,1])at(14+i*16,-4-sin(i)*3,q*(.68-i*.09)+i*.07,()=>{
+   ink('M0 0 Q11 -13 29 0 Q11 11 0 0',q<0?'#246050':'#143e3c');path([0,0,21,0],'#e1ba6888',1.1)
+  })
+ })
+ for(let i of [-1,1,0]){let a=i*9,b=i?4:-4;oval(a,b,6.4,6.4,R);oval(a-2,b-2,2,2,'#ffad7f')}
+})}
+function draw(t){
+seed=29;c.lineCap='round';c.lineJoin='round'
+const e=(a,b,T=t)=>{let q=Math.min(1,Math.max(0,(T-a)/(b-a)));return q*q*(3-2*q)}
+const pulse=(a,b,d,h)=>e(a,b)-e(d,h)
+let open=e(.6,2.1),walk=e(1.48,4.05),flip=e(4.97,5.94),lift=e(5.86,6.98),spread=e(6.76,7.95),
+    bow=pulse(11.44,12.13,12.3,13.08),lit=e(8.42,8.77),spark=pulse(4.14,4.5,4.88,5.18)+pulse(7.3,7.61,7.85,8.2)
+// Night backdrop and three rows of cut paper.
+box(0,0,720,1280,grad(0,0,0,1030,'#071329','#153352','#54829a','#bfd1d5'))
+for(let i=0;i<88;i++){
+ let X=rand()*720,Y=rand()*850,r=rand()*5+1.5
+ alpha(.68+.25*sin(t*2+i),()=>star(X,Y,r,'#ffda90',4))
+}
+at(576,193,0,()=>{c.scale(.72,.72);glow(0,0,100);ink("M8 -41 A44 44 0 1 0 43 21 A40 40 0 0 1 8 -41",C)})
+function fir(x,y,h,k,m){
+ at(x,y,0,()=>{
+ c.scale(h/300,h/300)
+ box(-7,-62,14,72,'#513e39')
+ for(let i=0;i<4;i++){
+  let Y=-16-i*56,W=103-16*i,H=119
+  path([-W,Y,0,Y-H,W,Y],k);path([0,Y-H,0,Y,W,Y],m)
+  path([-W,Y,-W*.86,Y-17,-W*.5,Y-9,-W*.12,Y-14,W*.54,Y-8,W*.88,Y-15,W,Y],'#dfedf0')
+ }
+ })
+}
+for(let j=0;j<3;j++){
+ for(let i=0;i<10;i++)fir(i*87-30+rand()*30,815+j*63,160+rand()*238,['#39657a','#204b5c','#134242'][j],['#31566e','#193c52','#0e3238'][j])
+ oval(120+j*193,1050+j*28,854,276,['#b5cbd5','#d5e0df','#e6e8df'][j])
+}
+for(let i=0;i<144;i++){let x=rand()*720,y=rand()*1100,r=rand()*2+.6;alpha(.55+r*.14,()=>oval(x+18*sin(i+t),(y+t*(18+14*r))%1100,r,r,W))}
+// Envelope. All pieces share a 544 by 340 footprint, with the top fold at y=0.
+let ex=390+810*(walk-1)+7*pulse(3.77,4,4,4.3)-30*lift,ey=661+685*e(6.34,7.19)
+function envelopeBack(){
+ shadow(14);box(-272,0,544,340,'#bd8a55',6);shadow()
+ box(-272,0,544,338,'#ddbb88',5)
+ box(-269,2,538,332,grad(0,0,0,328,'#782133','#401a26'),5)
+}
+function flap(q){
+ if(Math.abs(q)<.01)return
+ at(0,0,0,()=>{
+  c.scale(1,q)
+  const d='M-271 0 L271 0 Q271 6 265 10 L14 196 Q0 206 -14 196 L-265 10 Q-271 6 -271 0'
+  shadow(q>0?12:5);ink(d,'#ba8444');shadow()
+  at(0,-2,0,()=>ink(d,grad(0,0,0,196,'#fff6db','#f7dfb6')))
+  if(q<0){
+    ink('M-257 0 H257 L7 184 Q0 190 -7 184 Z',grad(0,0,0,183,'#782133','#b13842'))
+    path([-245,0,0,180,245,0],G,2)
+    for(let j=0;j<5;j++)for(let i=-6+j;i<=6-j;i++)star(i*32,18+32*j,4,'#e6bb6caa',4)
+    path([-267,1,267,1],'#55202b',2)
+  }else{
+    path([-253,5,0,190,253,5],G,2)
+    path([-238,1,0,177,238,1],'#c58942',1)
+    holly(0,67,.85)
+    star(0,99,8,G,4)
+    // The wax remains on the outer face throughout the opening.
+    at(0,172,0,()=>{
+     shadow(7)
+     let v=[]
+     for(let i=0;i<64;i++){let a=PI*i/32,r=43+1.3*sin(5*a)+.74*cos(9*a);v.push(r*cos(a),r*sin(a))}
+     path(v,'#781321');shadow()
+     oval(0,-2,41,41,grad(-32,-40,30,39,'#e95845','#a3222f','#721229'))
+     oval(0,-1,34,34,'#e85446');oval(0,-3,34,34,'#771327');oval(0,-1,31,31,'#a41c2f')
+     crystal(0,-1,23,'#ffc572',3)
+     alpha(pulse(4.67,4.98,5,5.27),()=>{glow(0,0,96);crystal(0,-1,23,W,3)})
+    })
+  }
+ })
+}
+function pocket(){
+ let d='M-272 0 L0 183 L272 0 V332 Q272 340 264 340 H-264 Q-272 340 -272 332 Z'
+ shadow(6);ink(d,grad(-272,0,269,330,'#efd1a0','#dfb781','#fde4b3'));shadow()
+ path([-271,1,0,184,271,1],C,2)
+ path([-272,332,-4,143,270,332],'#a764383b',5)
+ ink('M-272 334 L-14 148 Q0 139 14 148 L272 334 Q272 340 265 340 H-265 Q-272 340 -272 334',grad(0,140,0,340,'#fff1cf','#f2d6a7'))
+ path([-270,334,0,142,270,334],'#fff4d6',2)
+ path([-243,331,0,158,243,331,-243,331],'#c99b58',1.5)
+ for(let i of [-2,-1,0,1,2])star(i*26,291,i===0?11:5,'#bd8541',4)
+}
+// A book-fold card fits completely inside the envelope until lifted.
+function card(){
+ let foldY=681-179*lift-6*pulse(6.66,6.94,6.96,7.23), q=cos(PI*spread)
+ at(ex,foldY,0,()=>{
+  shadow(14);box(-254,1,508,272,'#bb925c',9);shadow()
+  function leaf(top,front){
+   let r=[0,0,10,10],k=front?'#f5e3be':'#fff4d9'
+   box(-254,0,508,270,grad(-254,0,230,275,k,front?'#fff3cf':'#fff9ea',k),r)
+   for(let i of [11,16])path([-254+i,0,-254+i,270-i,254-i,270-i,254-i,0],G,i==11?2.5:1)
+   for(let side of [-1,1])at(side*219,234,0,()=>{
+    c.scale(side,1);star(0,0,10,'#c78c39',4)
+    ink('M-47 10 Q10 10 10 -47',G,1.4)
+    oval(-27,8,2,2,G);oval(8,-27,2,2,G)
+   })
+   if(front){
+    for(let i of [-1,1]){path([i*87,135,i*160,135],G,1.5);star(i*168,135,7,G,4)}
+    oval(0,135,77,77,G);oval(0,135,75,75,C);oval(0,135,70,70,P)
+    crystal(0,135,50,'#ffdda0',4)
+    for(let i=0;i<12;i++)star(59*cos(i*PI/6),135+59*sin(i*PI/6),3,G,4)
+   }else if(top)at(0,270,0,()=>{c.scale(1,-1);holly(0,59,.94);star(0,186,6,G,4);for(let s of [-1,1])path([s*15,186,s*84,186],G,1.3)})
+   else{star(0,217,12,G,4);for(let s of [-1,1]){path([s*24,217,s*74,217],G,1.5);star(s*83,217,4,G,4)}}
+  }
+  leaf(false,false)
+  if(Math.abs(q)>.004)at(0,0,0,()=>{
+   c.scale(1,q)
+   if(q>0)shadow(8)
+   leaf(true,q>0);shadow()
+   alpha(1-Math.abs(q),()=>box(-254,0,508,270,'#8e561a66',[0,0,10,10]))
+  })
+  if(q<0){box(-252,-11,504,18,grad(0,-11,0,7,'#92632700','#92632718','#ffffff0a'));path([-251,0,251,0],'#986a2728',1)}
+  let lines=[[cfg.title,-116,76,R,'Script'],[cfg.recipient,-26,32,P],[cfg.line1,48,22,N],[cfg.line2,85,22,N],[cfg.signature,171,48,R,'Script']]
+  lines.forEach(([s,y,z,k,f],i)=>{let u=e(7.89+i*.36,8.45+i*.36);alpha(u,()=>type(s,0,y+9*(1-u),z,k,f,451))})
+ })
+}
+let q=cos(PI*flip)
+at(ex,ey,0,()=>{if(q<0)flap(q);envelopeBack()})
+card()
+at(ex,ey,0,()=>{pocket();if(q>0)flap(q)})
+// Sliding scenery. The tree unfolds behind the front snow bank.
+for(let side of [-1,1])at(side*(1-e(6.28,7.67))*453,0,0,()=>{
+ for(let j=2;j>=0;j--){
+  let x=360+side*(58+117*j),y=1070-j*12,h=[137,177,153][j]+(side===1?10:0)
+  let k=['#205051','#9d2e38','#276260'][j],shade=['#133642','#70182d','#164344'][j]
+  at(x,y-h,0,()=>{
+   shadow(10)
+   box(-49,-55,18,58,shade);box(-53,-58,26,8,W,3)
+   ink('M-58 200 V0 L0 -62 L58 0 V200 Z',k);shadow()
+   box(43,-4,15,204,shade)
+   path([-57,10,0,-48,57,10],'#24192766',9)
+   path([-67,2,0,-65,67,2],'#ced9d2',14);path([-67,-3,0,-70,67,-3],W,12)
+   for(let j of [-1,1]){let X=j*28
+    box(X-14,12,28,40,shade,3);box(X-11,15,22,33,'#f6b758',2)
+    path([X,14,X,49],shade,3);path([X-10,30,X+10,30],shade,3)
+    box(X-15,48,30,5,C,2);glow(X,34,29+3*sin(t*4+j))
+   }
+   oval(0,-15,14,14,shade);oval(0,-15,9,9,'#ffd783');path([0,-24,0,-6],shade,2);path([-9,-15,9,-15],shade,2)
+   box(-17,69,34,80,D,[16,16,0,0]);box(-12,75,24,70,shade,[12,12,0,0]);pin(6,101,3)
+   oval(0,89,9,9,G);oval(0,89,6,6,P);oval(0,82,4,4,R)
+  })
+ }
+})
+function tree(){
+ const rise=e(6.83,7.85)
+ at(543,1090+29*(1-rise),0,()=>{
+  if(rise<.002)return
+  c.scale(1,rise)
+  box(-13,-80,26,89,'#69392d')
+  for(let j=0;j<4;j++){
+   let y=-32-j*49,w=116-20*j, h=91
+   at(0,y,0,()=>{
+    const d=[-w,0,0,-h,w,0,w*.55,-4,w*.35,4,0,-2,-w*.39,5,-w*.63,-4]
+    shadow(9);path(d,j%2?'#185046':'#124039');shadow()
+    path([0,-h,w,0,w*.55,-4,w*.35,4,0,-2],'#071d3377')
+    path([-w,0,-w*.63,-4,-w*.39,5,0,-2,w*.35,4,w*.55,-4,w,0,w*.88,-11,w*.55,-14,w*.35,-5,0,-11,-w*.39,-5,-w*.63,-13,-w*.88,-11],'#f2ecda')
+    let m=w*.64
+    ink('M-'+m+' -32 Q0 -6 '+m+' -32','#d4a351',2)
+    for(let i=0;i<=4-j;i++){
+     let u=-1+2*i/(4-j),X=m*u,Y=-19-13*u*u
+     oval(X,Y+1,7,7,'#462027')
+     oval(X,Y,6,6,(i+j)%2?'#de4d42':'#f2ac40')
+     oval(X-2,Y-2,2,2,C)
+     alpha(e(8.23+.13*(3-j)+i*.032,8.46+.13*(3-j)+i*.032),()=>{
+      glow(X,Y,35+3*sin(t*4+i+j));oval(X,Y,5,5,W)
+     })
+    }
+   })
+  }
+  at(0,-278,.19*sin(12*t)*Math.exp(-3*Math.abs(8.24-t)),()=>{
+   shadow(7);foil(0,0,33);shadow()
+   alpha(e(8.12,8.42),()=>{glow(0,0,72+7*sin(4*t));star(0,0,22,W);star(0,0,38+9*sin(t*3),'#fffed777',4)})
+  })
+ })
+}
+tree()
+oval(368,1188,654,165,'#c5d5d7')
+oval(360,1196,660,166,grad(0,1030,0,1120,W,'#eee6d3'))
+// Walking marionette; both hanging strings stay attached to their pivots.
+const gait=(e(1.72,2.55)-e(3.52,4.03)),phase=t*13.8,step=sin(phase)*gait
+let x=144+810*(walk-1)+14*lift,y=989-9*Math.abs(step)+2*sin(3*t)
+let nod=pulse(3.92,4.19,4.2,4.44)+pulse(7.1,7.37,7.39,7.62)
+let look=pulse(4.26,4.53,4.61,5.13)+pulse(5.22,6.3,6.78,7.15)+pulse(7.42,7.77,8.57,9.03)
+let tilt=.19*nod-.26*look+.62*bow+.035*sin(t*4)
+let nx=x+38+72*cos(tilt)+78*sin(tilt),ny=y-23+72*sin(tilt)-78*cos(tilt)
+let hx=x+38+93*sin(tilt),hy=y-23-93*cos(tilt)
+for(let [X,Y] of [[x-41,y],[hx,hy]]){
+ path([X-12*gait,0,X,Y],'#fff0c261',1.15)
+}
+at(x,y,0,()=>{
+ let tan='#ca7942',brown='#713f2d',hoof='#532235'
+ oval(1,84,89,9,'#51322e29')
+ function leg(i){
+  let front=i>1,near=i%2
+  let reach=(front?-1:1)*(near?1:-1),angle=.44*step*reach+(near?-.07:.13)
+  let flex=.4*Math.max(0,cos(phase)*reach)*gait
+  at(front?39:-41,2,angle,()=>{
+   let k=near?tan:'#925030'
+   box(-10,0,20,50,k,10)
+   at(0,38,flex,()=>{
+    box(-9,-7,18,39,k,7);box(-10,18,20,7,near?'#f7d49d':'#ac6d43',3)
+    ink('M-11 22 H10 Q18 26 17 39 H-11 Q-14 32 -11 22',hoof)
+    path([-10,38,16,38],'#331a25',3)
+    if(near)pin(0,0,3.3)
+   })
+  })
+ }
+ leg(0);leg(2)
+ at(-54,-15,.22*sin(t*5),()=>{
+  shadow(5);ink('M7 6 Q-31 16 -39 -23 Q-5 -29 7 6',C);shadow()
+  ink('M6 5 Q-18 -20 -36 -20 Q-18 -32 6 5',tan)
+ })
+ shadow(11);oval(0,0,70,44,grad(-60,-35,48,40,'#e8a362','#b35d38'));shadow()
+ ink('M-53 20 Q-18 -1 49 24 Q6 62 -53 20','#f4c88f')
+ leg(1);leg(3);pin(-41,0);pin(39,0)
+ for(let i=0;i<4;i++)oval(-51+i*13,-16-i%2*9,4,4,C)
+ at(38,-23,tilt,()=>{
+  box(-23,-89,47,102,tan,20)
+  for(let side of [-1,1])at(side*19,-119,side*.26,()=>{
+   path([0,0,0,-59],brown,11);path([0,-23,side*21,-41,side*21,-55],brown,9)
+   path([0,-42,-side*11,-53],brown,8)
+   at(14*side,7,side*(.34+.16*sin(t*5)),()=>{
+    c.scale(side,1)
+    shadow(5);ink('M-8 2 Q6 -24 45 -7 Q34 23 -8 2',tan);shadow()
+    ink('M1 1 Q19 -15 36 -5 Q24 10 1 1','#f2b385')
+   })
+  })
+  shadow(9);oval(0,-84,56,58,grad(-40,-142,29,-47,'#e29a5c','#c46f3b'));shadow()
+  ink('M-15 -136 L-25 -149 L-8 -143 L-10 -153 Q7 -144 10 -132',tan)
+  oval(36,-65,47,30,C)
+  let blink=Math.max(bow,pulse(3.67,3.74,3.79,3.87),pulse(5.03,5.1,5.16,5.24),pulse(8.68,8.75,8.8,8.9),pulse(10.4,10.48,10.51,10.59))
+  oval(12,-98,8,11-10*blink,N);oval(14,-102,3,3*(1-blink),W)
+  ink('M3 -115 Q10 -121 18 -116',brown,2.5)
+  oval(-11,-74,12,7,'#e78868')
+  for(let i=0;i<3;i++)oval(-16+i*5,-75+i%2*3,1.4,1.4,C)
+  ink('M31 -62 Q39 -51 50 -60',brown,3)
+  oval(72,-78,19,17,grad(58,-96,75,-61,'#fa5450','#aa0f25'))
+  oval(77,-85,6,4,C)
+  alpha(spark,()=>{glow(72,-78,52);star(82,-86,14,W,4)})
+  at(-27,-34,.07*sin(t*4)+.18*gait,()=>{
+   shadow(6);ink('M5 6 L-48 22 L-63 7 L-77 -7 L-72 -15 L-51 -2 L-4 -12 Z',R);shadow()
+   path([-58,-4,-65,4],G,4);path([-51,-1,-59,11],G,2)
+  })
+  shadow(6);box(-37,-46,75,23,R,10);shadow()
+  path([-32,-41,33,-41],'#db6152',2);path([-31,-28,32,-28],G,1.5)
+  pin(15,-27,9);path([11,-25,19,-25],brown,1.5);path([15,-25,15,-19],brown,1.5)
+ })
+})
+// A single travelling spark marks the two cues, never a line between objects.
+function glitter(a,b,tx,ty,h){
+ if(t<a||t>b+.42)return
+ for(let j=9;j>=0;j--){
+  let r=(t-a-j*.021)/(b-a)
+  if(r<0||r>1)continue
+  let X=nx+(tx-nx)*r,Y=ny+(ty-ny)*r-h*sin(PI*r)
+  if(!j){glow(X,Y,48);star(X,Y,22,"#dd9431",4)}
+  star(X,Y+sin(j*5)*j, j?6-j*.41:19,j?'#ffd16c':W,4)
+ }
+ alpha(pulse(b-.07,b,b+.03,b+.39),()=>{
+  for(let i=0;i<9;i++){let r=(t-b)*145+20;star(tx+r*cos(i*PI*2/9),ty+r*sin(i*PI*2/9),6,'#fff4ac',4)}
+ })
+}
+glitter(4.39,4.91,390,833,47)
+glitter(7.55,8.19,543,812,33)
+// Proscenium, scalloped valance and brass footlights.
+for(let s of [-1,1])at(360+s*309*open,0,0,()=>{
+ c.scale(s,1);shadow(18);box(-3,0,380,1160,D);shadow()
+ for(let i=0;i<7;i++){let X=i*57;box(X,0,57,1154,grad(X,0,X+57,0,D,'#8f1e35','#ab3042','#871d32','#5b1127'))}
+ box(0,0,5,1154,G);box(10,0,2,1154,G)
+ for(let i=0;i<14;i++){star(29,i*81,8,G,4);oval(29,i*81+40,2,2,G)}
+})
+if(open<.7)alpha(1-open/.7,()=>{
+ box(0,0,720,1116,grad(0,381,0,825,'#38082000','#38082078','#38082000'))
+ shadow(9);type('A Christmas Letter',360,602,87,C,'Script',600);shadow()
+ type('J U S T   F O R   Y O U',360,682,24,'#ffd791')
+ crystal(360,463,39,G,2.8)
+ for(let side of [-1,1]){star(360+side*93,465,8,G,4);path([360+side*111,465,360+side*164,465],G,1.5)}
+})
+for(let [x,y,r] of [[88,260,15],[207,211,13],[360,213,19],[489,204,13],[637,251,14]]){
+ path([x,115,x,y],G,1.2)
+ at(x,y,.13*sin(x+t*2),()=>{star(0,0,r,G,4);oval(0,0,2.5,2.5,C)})
+}
+for(let i of [0,2,1]){
+ let x=120+i*240,h=i===1?167:145
+ shadow(13);oval(x,0,188,h,G);shadow()
+ oval(x,-5,188,h,grad(x-170,0,x+176,0,D,'#a52a3d','#71122a','#a52a3d',D))
+ c.beginPath();c.ellipse(x,-16,184,h,0,0,7);c.strokeStyle='#dc9f5e';c.lineWidth=1.5;c.stroke()
+ shadow(5);foil(x,h-58,26);shadow()
+ for(let s of [-1,1]){star(x+46*s,h-66,6,G,4);oval(x+62*s,h-71,2,2,G)}
+}
+box(0,1116,720,170,D);box(0,1116,720,12,grad(0,1116,0,1128,'#fff1bb','#b67d39'))
+box(0,1137,720,99,grad(0,1137,0,1236,'#74152b',R,'#77192d'));box(0,1236,720,3,G)
+for(let i=0;i<9;i++){let X=48+i*78;oval(X,1158,14,14,D);pin(X,1158,12);glow(X,1158,35+5*sin(i+t*3));oval(X,1158,8,8,C)}
+for(let s of [-1,1]){path([360+109*s,1203,360+254*s,1203],G,1.25);star(360+269*s,1203,6,G,4)}
+type('✦    N O Ë L    ✦',360,1211,20,C)
+c.drawImage(paper,0,0)
+}
+if(location.protocol.startsWith('http'))fetch('config.json').then(r=>r.json()).then(async v=>{window.cfg=v;await Promise.all(['Script','Book'].map(f=>document.fonts.load('40px '+f)));let start=performance.now();requestAnimationFrame(function loop(now){draw((now-start)/1000%14);requestAnimationFrame(loop)})})
+</script>

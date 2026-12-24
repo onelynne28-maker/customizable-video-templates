@@ -1,0 +1,18 @@
+{
+  "template_id": "new-year-one-little-spark",
+  "status": "rendered",
+  "language": "en",
+  "recipient": "Dear Olivia,",
+  "message_lines": [
+    "May your year be full of",
+    "little wonders and bright beginnings."
+  ],
+  "signature": "With love, Emma",
+  "palette": "midnight_gold",
+  "bgm": "../audio/final-mix.wav",
+  "voice": null,
+  "note": "Fixed glowing script title: 2027 / Happy New Year. Names, message and signature remain editable. Solgrid-generated realistic sound effects and music, mixed into 15 seconds.",
+  "duration_seconds": 15,
+  "readability_gradient": true,
+  "bgm_volume": 1.0
+}

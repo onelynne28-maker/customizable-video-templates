@@ -1,0 +1,28 @@
+{
+ "slug": "midnight-mail",
+ "name": {
+  "zh": "午夜来信",
+  "en": "Midnight Mail"
+ },
+ "intro": {
+  "zh": "午夜来信",
+  "en": "Midnight Mail"
+ },
+ "priceSpark": 50,
+ "seconds": 14.5,
+ "occasion": "new-year",
+ "cover": "cover.jpg",
+ "sample": "sample.mp4",
+ "card": "card.json",
+ "brief": "brief.json",
+ "fields": [
+  "to",
+  "sign",
+  "msg",
+  "photo",
+  "font",
+  "frame",
+  "voice"
+ ],
+ "engine": "1"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "santa-forest-letter",
+  "title": "雪林里的圣诞来信",
+  "description": "圣诞老人掉落的礼物，被两只松鼠打开，变成一封为你而来的圣诞祝福。",
+  "price_spark": null,
+  "price_note": "Merchant sets customization price; not generation cost.",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": 15
+  },
+  "config": "config.json",
+  "renderer": "render.py",
+  "video_layer": {
+    "segments": [
+      {
+        "file": "video/base.mp4",
+        "start": 0,
+        "dur": 15
+      }
+    ],
+    "variants": [],
+    "safe_zones": [
+      {
+        "id": "letter-inner-final",
+        "rect": [
+          187,
+          304,
+          337,
+          444
+        ],
+        "active": [
+          12,
+          15
+        ],
+        "track": "animation/letter-track.json"
+      }
+    ]
+  },
+  "animation_layer": {
+    "elements": [
+      {
+        "component": "decorated-letter",
+        "appear": 12,
+        "disappear": 15,
+        "track": "animation/letter-track.json",
+        "fields": {
+          "title": "{title}",
+          "recipient": "{recipient}",
+          "lines": "{lines}",
+          "signature": "{signature}"
+        },
+        "reveal": {
+          "decorations": 12,
+          "title": 12.08,
+          "recipient": 12.35,
+          "tree": 12.45,
+          "body_lines": [
+            12.65,
+            12.8,
+            12.95,
+            13.1
+          ],
+          "signature": 13.3,
+          "fade_seconds": 0.55
+        }
+      }
+    ]
+  },
+  "audio_layer": {
+    "file": "audio/generated.m4a",
+    "start": 0,
+    "duration": 15,
+    "type": "model-generated music and synchronized effects, mixed stereo",
+    "source": "happywan output, not reference soundtrack",
+    "separate_stems": false
+  },
+  "order_form": [
+    {
+      "key": "title",
+      "max": 22,
+      "required": true
+    },
+    {
+      "key": "recipient",
+      "max": 24,
+      "required": true
+    },
+    {
+      "key": "lines",
+      "type": "string[]",
+      "items_max": 4,
+      "line_max": 30,
+      "required": true
+    },
+    {
+      "key": "signature",
+      "max": 24,
+      "required": true
+    }
+  ],
+  "qc": [
+    "15 seconds",
+    "30fps",
+    "one audio stream",
+    "text within letter",
+    "no photo",
+    "snow continues"
+  ],
+  "generation_cost_spark": {
+    "storyboards_car": 7.02,
+    "video_first": 195,
+    "video_accepted": 195,
+    "total_car_workflow": 397.02,
+    "abandoned_cat_storyboards": 7.02
+  }
+}

@@ -1,0 +1,1 @@
+# Python 3 standard library; system dependency: FFmpeg with drawtext and libx264.
