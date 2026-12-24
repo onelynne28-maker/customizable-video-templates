@@ -66,7 +66,7 @@
 
 红色小汽车、午夜倒计时、烟花和原片信封飞出；收件人、祝福、署名、照片、字体、相框及语音可定制。14.53秒，720×1280 / 30fps 样片。
 
-![午夜来信动态预览](templates/midnight-mail/preview/sample.gif)
+![午夜来信封面预览](templates/midnight-mail/preview/cover.jpg)
 
 [模板说明](templates/midnight-mail/README.md) · [有声样片](templates/midnight-mail/preview/sample.mp4) · [封面](templates/midnight-mail/preview/cover.jpg) · [配置](templates/midnight-mail/card.json) · [候选上架包](templates/midnight-mail/release/midnight-mail-candidate.zip) · [验收记录](templates/midnight-mail/QA.md)
 
