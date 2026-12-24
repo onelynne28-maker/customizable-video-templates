@@ -1,56 +1,79 @@
 [
   {
-    "id": "christmas-glasshouse",
-    "title": "圣诞花房的魔法回信",
-    "path": "templates/christmas-glasshouse",
-    "manifest": "templates/christmas-glasshouse/animation/template.json"
-  },
-  {
-    "id": "santa-gift-mishap",
-    "title": "圣诞老人的礼盒惊喜",
-    "path": "templates/santa-gift-mishap",
-    "manifest": "templates/santa-gift-mishap/animation/template.json"
-  },
-  {
-    "id": "christmas-screen-gift",
-    "title": "圣诞老人把礼物送出大屏",
-    "path": "templates/christmas-screen-gift",
-    "manifest": "templates/christmas-screen-gift/animation/template.json"
-  },
-  {
-    "id": "christmas-balloon-burst",
-    "title": "圣诞气球树的快递惊喜",
-    "path": "templates/christmas-balloon-burst",
-    "manifest": "templates/christmas-balloon-burst/animation/template.json"
-  },
-  {
-    "id": "christmas-gift-letter",
-    "title": "圣诞礼盒里的祝福信",
-    "path": "templates/christmas-gift-letter",
-    "manifest": "templates/christmas-gift-letter/animation/template.json"
-  },
-  {
-    "id": "santa-forest-letter",
-    "title": "雪林里的圣诞来信",
-    "path": "templates/santa-forest-letter",
-    "manifest": "templates/santa-forest-letter/animation/template.json"
-  },
-  {
-    "id": "paper-christmas-theatre",
-    "title": "纸偶圣诞剧场·一封给你的信",
-    "path": "templates/paper-christmas-theatre",
-    "manifest": "templates/paper-christmas-theatre/animation/template.json"
-  },
-  {
     "id": "new-year-one-little-spark",
     "title": "一点星光·2027元旦祝福",
-    "path": "templates/new-year-one-little-spark",
-    "manifest": "templates/new-year-one-little-spark/animation/template.json"
+    "path": "templates/new-year/new-year-one-little-spark",
+    "manifest": "templates/new-year/new-year-one-little-spark/animation/template.json",
+    "occasion": "new-year"
   },
   {
     "id": "midnight-mail",
     "title": "午夜来信 · Midnight Mail",
-    "path": "templates/midnight-mail",
-    "manifest": "templates/midnight-mail/card.json"
+    "path": "templates/new-year/midnight-mail",
+    "manifest": "templates/new-year/midnight-mail/animation/template.json",
+    "occasion": "new-year"
+  },
+  {
+    "id": "new-year-cat",
+    "title": "小猫新年舞会",
+    "path": "templates/new-year/new-year-cat",
+    "occasion": "new-year",
+    "manifest": "templates/new-year/new-year-cat/animation/template.json"
+  },
+  {
+    "id": "planet-2027",
+    "title": "来自2027的星际祝福",
+    "path": "templates/new-year/planet-2027",
+    "occasion": "new-year",
+    "manifest": "templates/new-year/planet-2027/animation/template.json"
+  },
+  {
+    "id": "christmas-balloon-burst",
+    "title": "圣诞气球树的快递惊喜",
+    "path": "templates/christmas/christmas-balloon-burst",
+    "manifest": "templates/christmas/christmas-balloon-burst/animation/template.json",
+    "occasion": "christmas"
+  },
+  {
+    "id": "christmas-gift-letter",
+    "title": "圣诞礼盒里的祝福信",
+    "path": "templates/christmas/christmas-gift-letter",
+    "manifest": "templates/christmas/christmas-gift-letter/animation/template.json",
+    "occasion": "christmas"
+  },
+  {
+    "id": "christmas-glasshouse",
+    "title": "圣诞花房的魔法回信",
+    "path": "templates/christmas/christmas-glasshouse",
+    "manifest": "templates/christmas/christmas-glasshouse/animation/template.json",
+    "occasion": "christmas"
+  },
+  {
+    "id": "christmas-screen-gift",
+    "title": "圣诞老人把礼物送出大屏",
+    "path": "templates/christmas/christmas-screen-gift",
+    "manifest": "templates/christmas/christmas-screen-gift/animation/template.json",
+    "occasion": "christmas"
+  },
+  {
+    "id": "paper-christmas-theatre",
+    "title": "纸偶圣诞剧场·一封给你的信",
+    "path": "templates/christmas/paper-christmas-theatre",
+    "manifest": "templates/christmas/paper-christmas-theatre/animation/template.json",
+    "occasion": "christmas"
+  },
+  {
+    "id": "santa-forest-letter",
+    "title": "雪林里的圣诞来信",
+    "path": "templates/christmas/santa-forest-letter",
+    "manifest": "templates/christmas/santa-forest-letter/animation/template.json",
+    "occasion": "christmas"
+  },
+  {
+    "id": "santa-gift-mishap",
+    "title": "圣诞老人的礼盒惊喜",
+    "path": "templates/christmas/santa-gift-mishap",
+    "manifest": "templates/christmas/santa-gift-mishap/animation/template.json",
+    "occasion": "christmas"
   }
 ]
