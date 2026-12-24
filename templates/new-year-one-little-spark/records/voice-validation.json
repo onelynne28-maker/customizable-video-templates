@@ -1,0 +1,8 @@
+{
+  "maximum_seconds": 8,
+  "voice_at": 7,
+  "output_seconds": 15,
+  "frames": 450,
+  "background_duck_db": -10,
+  "verified": "8-second silent recording mixed through production renderer; no generated speech used"
+}

@@ -152,6 +152,8 @@ def render(args):
             audio_files[key] = source_path(config[key], config_path.parent)
             if not audio_files[key].is_file():
                 raise ValueError(f"Missing {key}: {audio_files[key]}")
+            if key == "voice" and float(probe(audio_files[key])["format"]["duration"]) > 8.05:
+                raise ValueError("Voice recording must be no longer than 8 seconds.")
             if not any(s["codec_type"] == "audio" for s in probe(audio_files[key])["streams"]):
                 raise ValueError(f"{key} must contain an audio stream.")
 
@@ -178,12 +180,12 @@ def render(args):
         for key, path in audio_files.items():
             command += ["-i", str(path)]
             if key == "voice":
-                audio_filter = "atrim=duration=5,asetpts=PTS-STARTPTS,adelay=9000:all=1,apad,atrim=duration=15"
+                audio_filter = "atrim=duration=8,asetpts=PTS-STARTPTS,adelay=7000:all=1,apad,atrim=duration=15"
             else:
                 volume = float(config.get("bgm_volume", 0.18))
                 audio_filter = f"asetpts=PTS-STARTPTS,apad,atrim=duration=15,volume={volume}"
                 if "voice" in audio_files:
-                    audio_filter += ",volume=0.316:enable='between(t,9,14)'"
+                    audio_filter += ",volume=0.316:enable='between(t,7,15)'"
             graph.append(f"[{index}:a]{audio_filter}[{key}]")
             audio_labels.append(f"[{key}]")
             index += 1

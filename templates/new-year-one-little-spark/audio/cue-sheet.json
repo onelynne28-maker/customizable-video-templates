@@ -9,5 +9,10 @@
   "music_status": "generated_and_mixed",
   "note": "Clock reaches midnight around 4.8 seconds. Bell delayed to 4.8; fireworks delayed to 6.2; quiet bell reused at 9. All effects independently mixed.",
   "sfx_source": "Solgrid ElevenLabs SFX v3",
-  "discard_local_synth": true
+  "discard_local_synth": true,
+  "optional_voice": {
+    "at": 7,
+    "max_seconds": 8,
+    "duck_background_db": -10
+  }
 }

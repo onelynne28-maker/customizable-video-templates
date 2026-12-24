@@ -31,6 +31,12 @@
       "type": "text",
       "max": 28,
       "required": false
+    },
+    {
+      "key": "voice",
+      "type": "audio",
+      "max_seconds": 8,
+      "required": false
     }
   ]
 }

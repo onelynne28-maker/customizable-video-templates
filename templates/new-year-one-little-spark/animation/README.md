@@ -18,7 +18,7 @@ python3 animation/render.py
 python3 animation/render.py --base /path/to/base.mp4 --output /path/to/card.mp4
 ```
 
-bgm、voice默认null，当前没有配乐素材；未传音频时输出一条静音音轨。可填相对于config.json的音频路径。录音从9秒进入、最多5秒，期间BGM降低10dB。底片中的原音轨不进入合成。readability_gradient控制柔和透明深蓝渐变。
+bgm、voice默认null，当前没有配乐素材；未传音频时输出一条静音音轨。可填相对于config.json的音频路径。录音从7秒进入、最多8秒，期间BGM降低10dB。底片中的原音轨不进入合成。readability_gradient控制柔和透明深蓝渐变。
 
 脚本拒绝不足15秒的底片，不补静帧；输出后核验450帧、分辨率、总时长与单音轨。背景是否在尾段持续运动、建筑是否避开文案区域仍需根据实际底片审阅，脚本不把这些视觉条件视为自动通过。
 
