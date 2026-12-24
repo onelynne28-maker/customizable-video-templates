@@ -1,0 +1,204 @@
+{
+  "slug": "planet-2027",
+  "name": {
+    "zh": "来自2027的星际祝福",
+    "en": "A Letter from 2027"
+  },
+  "price": 50,
+  "canvas": [
+    720,
+    1280
+  ],
+  "base": {
+    "video": "video/base.mp4",
+    "audio": "audio/background.m4a",
+    "hold": 0.6
+  },
+  "end": 14.8,
+  "credits": {
+    "video": "用户提供的《无字底片_15s_720p.mp4》，底片权利与商用范围由上传者确认",
+    "music": "用户提供视频原音轨与 SolGrid ElevenLabs 生成的对讲机语音，具体授权遵循各服务及账户条款",
+    "images": "无外部图片"
+  },
+  "fields": {
+    "to": {
+      "label": {
+        "zh": "名字",
+        "en": "Name"
+      },
+      "example": {
+        "zh": "小雨",
+        "en": "Emma"
+      },
+      "max": 20,
+      "required": true
+    },
+    "msg": {
+      "label": {
+        "zh": "祝福",
+        "en": "Message"
+      },
+      "max": 60,
+      "required": true,
+      "wishes": {
+        "zh": [
+          "新的一年，愿我们的旅途充满惊喜。",
+          "跨过星海，也想把祝福送到你身边。"
+        ],
+        "en": [
+          "A new year. A new universe. May it be full of wonder.",
+          "Here’s to all the places we’ll go together."
+        ]
+      }
+    },
+    "sign": {
+      "label": {
+        "zh": "署名",
+        "en": "From"
+      },
+      "example": {
+        "zh": "爱你的阿树",
+        "en": "Love, Alex"
+      },
+      "max": 24,
+      "required": true
+    }
+  },
+  "fonts": {
+    "default": "hand"
+  },
+  "frames": [
+    "none",
+    "gold"
+  ],
+  "steps": [
+    {
+      "fill": [
+        "to",
+        "sign"
+      ],
+      "title": {
+        "zh": "这张卡送给谁",
+        "en": "Who is it for?"
+      }
+    },
+    {
+      "fill": [
+        "msg"
+      ],
+      "title": {
+        "zh": "挑一句祝福",
+        "en": "Pick a message"
+      }
+    },
+    {
+      "fill": "look"
+    },
+    {
+      "fill": "voice"
+    }
+  ],
+  "voice": {
+    "at": 9,
+    "max": 5
+  },
+  "layers": [
+    {
+      "type": "text",
+      "text": "2026",
+      "box": [
+        20,
+        885,
+        230,
+        80
+      ],
+      "size": 66,
+      "lines": 1,
+      "color": "#fff0d7",
+      "in": {
+        "kind": "fade",
+        "at": 0.2,
+        "for": 0.35
+      },
+      "out": {
+        "at": 2.2,
+        "for": 0.35
+      }
+    },
+    {
+      "type": "text",
+      "text": "2027",
+      "box": [
+        471,
+        118,
+        202,
+        70
+      ],
+      "size": 66,
+      "lines": 1,
+      "color": "#fff0d7",
+      "in": {
+        "kind": "fade",
+        "at": 5,
+        "for": 0.4
+      },
+      "out": {
+        "at": 8.3,
+        "for": 0.4
+      }
+    },
+    {
+      "type": "text",
+      "text": "{to|dear}",
+      "box": [
+        103,
+        267,
+        515,
+        71
+      ],
+      "size": 46,
+      "lines": 1,
+      "color": "#705029",
+      "in": {
+        "kind": "fade",
+        "at": 9.1,
+        "for": 0.5
+      }
+    },
+    {
+      "type": "text",
+      "text": "{msg}",
+      "box": [
+        115,
+        348,
+        490,
+        154
+      ],
+      "size": 40,
+      "color": "#513b26",
+      "in": {
+        "kind": "fade",
+        "at": 9.7,
+        "for": 0.5
+      }
+    },
+    {
+      "type": "text",
+      "text": "{sign}",
+      "box": [
+        125,
+        518,
+        473,
+        73
+      ],
+      "size": 38,
+      "lines": 1,
+      "color": "#705029",
+      "in": {
+        "kind": "fade",
+        "at": 10.3,
+        "for": 0.5
+      }
+    }
+  ]
+}
