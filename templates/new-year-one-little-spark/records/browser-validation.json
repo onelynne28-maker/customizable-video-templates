@@ -1,0 +1,12 @@
+{
+  "tool": "User-provided overlay-video-card/scripts/card.mjs pack",
+  "checks": "Chinese and English; full/short/example input; all five font choices; real browser H.264 export; final contact sheet reviewed",
+  "errors": 0,
+  "warnings": [],
+  "video_seconds": 15.0,
+  "audio_streams": 1,
+  "price_spark": 50,
+  "price_source": "Document default",
+  "fixed_title": "Code-composited in shared title-base; never a user field",
+  "real_mobile_device_tested": false
+}

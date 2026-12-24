@@ -1,0 +1,188 @@
+{
+  "slug": "new-year-one-little-spark",
+  "name": {
+    "zh": "一点星光·2027元旦祝福",
+    "en": "One Little Spark · New Year 2027"
+  },
+  "price": 50,
+  "occasion": "new-year",
+  "canvas": [
+    720,
+    1280
+  ],
+  "base": {
+    "video": "video/title-base.mp4",
+    "audio": "audio/final-mix.wav",
+    "hold": 0
+  },
+  "end": 14,
+  "credits": {
+    "video": "Solgrid Alibaba HappyWan generated old-town background; code-rendered fixed 2027 / Happy New Year and glints composited into shared base. Original silent unlettered base preserved. Commercial use subject to provider and account terms; separate proof not supplied.",
+    "music": "Solgrid ElevenLabs Music v2 original instrumental and ElevenLabs SFX v3 bell/fireworks/air, independently mixed; not CC0; commercial reuse subject to service/account terms, not independently verified.",
+    "images": "No uploaded photo or third-party reference screenshot distributed. Fixed title uses Great Vibes, SIL OFL; editable fonts supplied by engine with OFL notices."
+  },
+  "fields": {
+    "to": {
+      "label": {
+        "zh": "收件人",
+        "en": "Name"
+      },
+      "example": {
+        "zh": "小雨",
+        "en": "Olivia"
+      },
+      "max": 20,
+      "required": true
+    },
+    "msg": {
+      "label": {
+        "zh": "祝福",
+        "en": "Message"
+      },
+      "max": 70,
+      "required": true,
+      "wishes": {
+        "zh": [
+          "愿新的一年，平安喜乐，所遇皆温柔。",
+          "愿你眼里有光，心中有梦，前路明亮。",
+          "新的一年，愿美好与你不期而遇。"
+        ],
+        "en": [
+          "May your year be full of little wonders and bright beginnings.",
+          "Here is to new adventures, good company, and brighter days.",
+          "Wishing you a year of peace, joy, and wonderful surprises."
+        ]
+      }
+    },
+    "sign": {
+      "label": {
+        "zh": "署名",
+        "en": "From"
+      },
+      "example": {
+        "zh": "爱你的阿树",
+        "en": "With love, Emma"
+      },
+      "max": 24,
+      "required": true
+    }
+  },
+  "fonts": {
+    "default": "elegant"
+  },
+  "frames": [
+    "none"
+  ],
+  "steps": [
+    {
+      "fill": [
+        "to",
+        "sign"
+      ],
+      "title": {
+        "zh": "新年的第一份祝福送给谁",
+        "en": "Who gets your first wish of 2027?"
+      },
+      "at": 14,
+      "whole": 1
+    },
+    {
+      "fill": [
+        "msg"
+      ],
+      "title": {
+        "zh": "为新的一年写一句祝福",
+        "en": "A wish for a brighter year"
+      },
+      "at": 14,
+      "whole": 1
+    },
+    {
+      "fill": "look",
+      "at": 14,
+      "whole": 1
+    },
+    {
+      "fill": "voice",
+      "at": 14,
+      "whole": 1
+    }
+  ],
+  "voice": {
+    "at": 10,
+    "max": 5
+  },
+  "layers": [
+    {
+      "type": "text",
+      "text": "{to|dear}",
+      "box": [
+        90,
+        365,
+        540,
+        62
+      ],
+      "size": 34,
+      "color": "#fff3d8",
+      "align": "center",
+      "shadow": {
+        "color": "rgba(0,0,0,.5)",
+        "blur": 5,
+        "y": 2
+      },
+      "in": {
+        "kind": "fade",
+        "at": 10.65,
+        "for": 0.35
+      },
+      "lines": 1
+    },
+    {
+      "type": "text",
+      "text": "{msg}",
+      "box": [
+        90,
+        435,
+        540,
+        120
+      ],
+      "size": 32,
+      "color": "#fff3d8",
+      "align": "center",
+      "shadow": {
+        "color": "rgba(0,0,0,.5)",
+        "blur": 5,
+        "y": 2
+      },
+      "in": {
+        "kind": "fade",
+        "at": 10.9,
+        "for": 0.35
+      }
+    },
+    {
+      "type": "text",
+      "text": "{sign}",
+      "box": [
+        90,
+        565,
+        540,
+        62
+      ],
+      "size": 30,
+      "color": "#e8c77a",
+      "align": "center",
+      "shadow": {
+        "color": "rgba(0,0,0,.5)",
+        "blur": 5,
+        "y": 2
+      },
+      "in": {
+        "kind": "fade",
+        "at": 11.15,
+        "for": 0.35
+      },
+      "lines": 1
+    }
+  ]
+}

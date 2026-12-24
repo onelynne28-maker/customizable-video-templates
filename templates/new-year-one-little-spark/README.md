@@ -1,41 +1,35 @@
-# One Little Spark · 2027元旦可定制视频模板
+# 一点星光 · 2027网页可填写元旦贺卡
 
-[有声样片](preview/sample.mp4) · [封面](preview/cover.jpg) · [版位](preview/layout.png) · [分层时间线](preview/timeline.png)
+[下载网页上架ZIP](browser/new-year-one-little-spark.zip) · [有声样片](preview/sample.mp4) · [网页填写配置](card.json) · [接入与重建说明](BROWSER-PACK.md)
 
-720×1280、9:16、30fps、15秒、450帧，H.264视频与单条AAC混音。
+![动态预览](preview/sample.gif)
 
-![2027元旦祝福动态预览](preview/sample.gif)
+15秒、720×1280、30fps。金光穿过节日雪街，钟楼午夜与壮观烟花迎接新年。固定金色发光花体“2027 / Happy New Year”和动态星点；用户可编辑收件人、整句祝福、署名，浏览器实时预览、自动排字并导出带声音的MP4。
 
 ## 三层结构
-- 共用底片：video/base.mp4，无字、无声，15秒；金光穿过节日雪街、钟楼午夜、烟花与城市上空结尾固定。所有订单复用底片，不重新生成。
-- 代码叠加：9–15秒固定2027与Happy New Year金色花体、柔光和闪烁星点；仅收件人、两行祝福和署名作为客户定制字段。代码固定标题，配置无法修改它们。
-- 独立声音：audio/music.mp3与audio/sfx/内三条Solgrid音效；audio/final-mix.wav为15秒默认混音。4.8秒钟声，6.2秒烟花段，9秒轻钟；音乐在钟声段压低。所有声音均与底片分离。
+- video/base.mp4：原始无字无声共用底片。video/title-base.mp4：用现有代码加入固定标题与星点的共享底片，不含用户内容；网页使用这一版。固定标题直接进入底片采用本次文档允许的方式，无法通过表单更改。
+- card.json：唯一网页配置源，fields为to、msg、sign。祝福是一个完整输入框，自动折行缩放；支持中英文、五款正文字体。无照片和配色选项。
+- audio/final-mix.wav：独立15秒配乐与写实钟声、烟花、风声混音。可选录音从10秒开始、最多5秒，录音期间自动降低背景声音。
 
-## 使用
-Python 3.10+、FFmpeg（drawtext/libfreetype）与FFprobe，无需pip依赖。编辑animation/config.json的recipient、message_lines、signature，然后在包根目录运行：
+## 上架包
+browser/new-year-one-little-spark.zip由附件工具的pack命令生成并通过检查，约11.7MB。内含card.json、base.mp4、base.mp3、still/、listing.json、brief.json、cover.jpg、sample.mp4、LICENSES.md，不含Python或网页引擎代码。
 
-```sh
-python3 animation/render.py --output preview/custom.mp4
-```
+browser/engine-runtime.zip为所有卡共用的原版引擎与字体包，单独部署；接入方式见BROWSER-PACK.md。GitHub上传不等于已上架Solgrid网站。
 
-英文和拉丁字母姓名；收件人最多24字符，正文最多两行且每行38字符，署名最多28字符。实际字宽由脚本测量，超宽直接报错。默认Olivia与Emma仅为示例姓名。bgm、voice等为技术配置；客户表单不开放标题、年份、配色或时长。可选录音接口是内部能力，不属于本版上架字段。
+## 表单与时序
+- to：收件人，最多20个英文字母。
+- msg：整句祝福，最多70个英文字母，中文按工具六成长度规则；附中英文各三句可选祝福。
+- sign：署名，最多24个英文字母。
+- 固定标题9秒起出现；为避开烟花中央亮区，下方文案10.65秒起依次出现，约11.5秒全部到齐，片尾至少3秒稳定可读。总长15秒，不追加停顿。
 
-## 分层时间线
-| 时间 | 生成画面 | 叠加与声音 | 留空区 |
-|---|---|---|---|
-|0–4秒|金光穿梭节日雪街|轻微风声、配乐|无定制版位|
-|4–6秒|钟楼迎来午夜|4.8秒重钟，音乐压低|无定制版位|
-|6–9秒|多组烟花、升高镜头|烟花声、配乐高潮|逐渐留出上方天空|
-|9–15秒|城市上空与光河，背景继续运动|固定花体标题、可编辑文案、轻钟、音乐收尾|中央天空；详见版位图|
+[检查图](preview/web-check-sheet.jpg) · [坐标图11.5秒](preview/grid-11.5.jpg) · [坐标图14秒](preview/grid-14.jpg) · [验证记录](records/browser-validation.json)
 
-## 授权及METHOD差异
-字体Libre Baskerville和Great Vibes附OFL许可证。视频由Solgrid HappyWan生成；音乐和三个音效由Solgrid ElevenLabs生成，使用权以对应服务条款和账户授权为准。没有平台曲库ID，不将模型生成音乐或音效虚称CC0或无版权。
+已在本机Chrome的390像素手机视口完成中英文、长短及示例文案、五款字体测试，并真实导出H.264有声MP4。无检查错误或警告；尚未使用实体手机Safari/Edge实测。
 
-用户明确要求音效通过Solgrid生成，此指示优先于METHOD中音效使用CC0的默认选择。本包附独立生成素材和许可状态说明，不包含原参考视频音轨、原截图、旧本地合成音效或外部示例照片。商业上架前应按实际账户授权核实可复用范围，不附虚构授权证明。
+## 价格、来源与许可
+导出售价按此次文档默认50 Spark，保存在card.json及包内listing.json；这不是新发生的制作扣费。历史制作实际208.455 Spark，本次重新封装没有新增模型调用。
 
-生成时直接使用批准的六宫格作图像参考完成一条视频，并未逐格生成独立首尾帧链路；如更换城市、镜头或底片，需要重新制作。原始模型输出24fps，交付底片已统一30fps与15秒。
+底片由Solgrid HappyWan生成；配乐为ElevenLabs Music v2，三个音效为ElevenLabs SFX v3，经Solgrid生成。生成资产商业使用以服务条款及账户授权为准，未附独占或不限客户复用证明，不把生成音效标成CC0。字体附OFL许可，详见LICENSES.md与包内credits。原参考视频音轨和截图不在包中。
 
-## 费用与上架
-实际制作费208.455 Spark（两张分镜4.68、视频195、声音8.775），本次代码修改和封装没有新增模型费用。定制销售价格待商家设置，listing.json与template.json中price_spark为null。制作成本不等于每单定制成本。
-
-本包仅本地交付，不自动上传或发布。records/production-costs.json保留脱敏运行ID与实际费用，不含签名下载URL、base64或凭证。
+## 历史代码兼容
+animation/render.py与animation/config.json保留原FFmpeg定制方式，属于历史兼容入口；网页不执行它们，也不使用旧message_lines两个元素作为两个输入框。网页重建使用附件overlay-video-card工具包和根目录card.json，命令见BROWSER-PACK.md。web/、check/、dist/是本地构建目录，未提交仓库。
