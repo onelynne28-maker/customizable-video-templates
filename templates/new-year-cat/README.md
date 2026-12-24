@@ -2,7 +2,7 @@
 
 小猫在雪夜舞台跳舞，最后递出祝福卡。10秒、720×1280、30fps，支持收件人、祝福、署名和录音。
 
-![小猫新年舞会动态预览](preview/sample.gif)
+![小猫新年舞会封面预览](preview/cover.jpg)
 
 [有声样片](preview/sample.mp4) · [封面](preview/cover.jpg) · [下载网页模板 ZIP](dist/new-year-cat.zip)
 
