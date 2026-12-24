@@ -22,7 +22,7 @@
 
 从 2026 星球驶向 2027 星球，最后展开可填写的星际祝福。15 秒、720×1280、30fps。
 
-![来自 2027 的星际祝福排版预览](templates/planet-2027/preview/sheet.jpg)
+![来自 2027 的星际祝福动态样片](templates/planet-2027/preview/sample.gif)
 
 [播放样片](templates/planet-2027/preview/sample.mp4) · [模板说明](templates/planet-2027/README.md) · [下载网页上架包](templates/planet-2027/package/planet-2027.zip)
 
