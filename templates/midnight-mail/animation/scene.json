@@ -1,0 +1,280 @@
+{
+  "slug": "midnight-mail",
+  "name": {
+    "zh": "午夜来信",
+    "en": "Midnight Mail"
+  },
+  "price": 50,
+  "occasion": "new-year",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "base": {
+    "video": "video/base.mp4",
+    "audio": "audio/background.m4a",
+    "hold": 0
+  },
+  "end": 14,
+  "credits": {
+    "video": "作者提供 Blank-Base_空白信纸底片_1080p.mp4；原片具体生成模型未记录。后段街景使用同机位原帧和本地雪花合成。作者于 2026-12-24 确认素材授权及公开上传。",
+    "music": "原片自带节日声音及配乐混合轨；未新增音乐或声音。具体音轨来源未记录。作者于 2026-12-24 确认素材授权及公开上传。",
+    "images": "倒计时、固定标题及信纸为本地代码排版，示例照片来自作者此前 SolGrid AI 生成广告中的虚构成年人物。作者于 2026-12-24 确认素材授权及公开上传；字体为 SIL OFL。"
+  },
+  "fields": {
+    "to": {
+      "label": {
+        "zh": "收件人",
+        "en": "To"
+      },
+      "example": {
+        "zh": "小雨",
+        "en": "Emma"
+      },
+      "max": 20,
+      "required": true
+    },
+    "msg": {
+      "label": {
+        "zh": "新年祝福",
+        "en": "New Year wishes"
+      },
+      "example": {
+        "zh": "愿新的一年，平安喜乐，日日有光。",
+        "en": "May 2027 bring you little joys, big adventures, and all the warmth you deserve."
+      },
+      "max": 110,
+      "required": true,
+      "wishes": {
+        "zh": [
+          "愿新的一年，平安喜乐，日日有光。",
+          "新年快乐！愿所有美好如期而至。",
+          "把今年的烦恼留在身后，愿明年一路繁花。",
+          "新的一年，希望我们有更多相聚的日子。"
+        ],
+        "en": [
+          "May 2027 bring you little joys, big adventures, and all the warmth you deserve.",
+          "Here’s to new beginnings, bright days, and beautiful memories.",
+          "Wishing you a year full of love, laughter and little miracles.",
+          "No matter how far apart, I’m sending you my warmest wishes."
+        ]
+      }
+    },
+    "sign": {
+      "label": {
+        "zh": "落款",
+        "en": "From"
+      },
+      "example": {
+        "zh": "爱你的阿树",
+        "en": "With love, Alex"
+      },
+      "max": 24,
+      "required": true
+    }
+  },
+  "fonts": {
+    "default": "elegant"
+  },
+  "frames": [
+    "none"
+  ],
+  "steps": [
+    {
+      "fill": [
+        "to",
+        "sign"
+      ],
+      "title": {
+        "zh": "这封新年信要寄给谁",
+        "en": "Who gets the midnight letter?"
+      }
+    },
+    {
+      "fill": [
+        "msg"
+      ],
+      "title": {
+        "zh": "说一句新年祝福",
+        "en": "Write a New Year wish"
+      }
+    },
+    {
+      "fill": "look"
+    },
+    {
+      "fill": "voice"
+    }
+  ],
+  "voice": {
+    "at": 6.5,
+    "max": 8
+  },
+  "layers": [
+    {
+      "type": "image",
+      "file": "animation/count-3.png",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "out": {
+        "at": 0.733333,
+        "for": 0.033334
+      }
+    },
+    {
+      "type": "image",
+      "file": "animation/count-2.png",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "in": {
+        "kind": "fade",
+        "at": 0.733333,
+        "for": 0.033334
+      },
+      "out": {
+        "at": 1.8,
+        "for": 0.033333
+      }
+    },
+    {
+      "type": "image",
+      "file": "animation/count-1.png",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "in": {
+        "kind": "fade",
+        "at": 1.8,
+        "for": 0.033333
+      },
+      "out": {
+        "at": 2.833333,
+        "for": 0.033334
+      }
+    },
+    {
+      "type": "image",
+      "file": "animation/happy-new-year.png",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "in": {
+        "kind": "fade",
+        "at": 2.866667,
+        "for": 0.15
+      },
+      "out": {
+        "at": 7.563333,
+        "for": 0.35
+      }
+    },
+    {
+      "type": "group",
+      "size": [
+        790,
+        970
+      ],
+      "track": [
+        [
+          8.823333,
+          540,
+          858,
+          0.96,
+          0
+        ],
+        [
+          9.473333,
+          540,
+          840,
+          1,
+          0
+        ],
+        [
+          14.5,
+          540,
+          840,
+          1,
+          0
+        ]
+      ],
+      "in": {
+        "kind": "fade",
+        "at": 8.823333,
+        "for": 0.65
+      },
+      "layers": [
+        {
+          "type": "image",
+          "file": "animation/letter-paper.png",
+          "box": [
+            0,
+            0,
+            790,
+            970
+          ]
+        },
+        {
+          "type": "text",
+          "text": "{to|dear}",
+          "box": [
+            65,
+            122,
+            660,
+            95
+          ],
+          "size": 70,
+          "lines": 1,
+          "align": "center",
+          "color": "#5a2428",
+          "font": "elegant",
+          "follow": true
+        },
+        {
+          "type": "text",
+          "text": "{msg}",
+          "box": [
+            65,
+            265,
+            660,
+            460
+          ],
+          "size": 54,
+          "align": "center",
+          "color": "#5a2428",
+          "font": "serif",
+          "follow": true
+        },
+        {
+          "type": "text",
+          "text": "{sign}",
+          "box": [
+            60,
+            855,
+            670,
+            64
+          ],
+          "size": 41,
+          "lines": 1,
+          "align": "center",
+          "color": "#5a2428",
+          "font": "script",
+          "follow": true
+        }
+      ]
+    }
+  ]
+}

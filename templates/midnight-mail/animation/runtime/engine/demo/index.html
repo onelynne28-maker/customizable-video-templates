@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>贺卡预览</title>
+<style>html,body{margin:0;height:100%;background:#101214}body.desk{display:grid;place-items:center}iframe{width:390px;height:min(844px,calc(100vh - 32px));border:0;border-radius:36px;box-shadow:0 0 0 8px #24282c,0 24px 80px #000}solgrid-video-card{display:block;--card-height:100dvh}</style>
+<body><script src="/engine/video-card.js"></script><script>
+// 本机预览：登录、余额、扣费、分享都是假的，只看这张卡填起来、导出来是什么样
+const q = new URLSearchParams(location.search);
+if (innerWidth >= 900 && !q.has('wide') && self === top) { document.body.className = 'desk'; const f = document.createElement('iframe'); f.allow = 'microphone; autoplay; clipboard-write; web-share'; f.src = '?' + q; document.body.append(f); }
+else { const el = document.createElement('solgrid-video-card'); el.setAttribute('src', '/card/card.json'); el.setAttribute('assets', '/engine/'); el.setAttribute('lang', q.get('lang') || 'zh'); if (q.has('fresh')) el.setAttribute('fresh', '');
+  el.user = { signedIn: true, balance: 999 }; el.charge = async () => 'ok'; el.share = async ({ file, report }) => { window.__file = file; for (let i = 0; i <= 10; i++) { report(i / 10); await new Promise(r => setTimeout(r, 60)); } return location.origin + '/#share'; };
+  el.addEventListener('card-exported', () => { window.__done = 1; }); el.addEventListener('card-error', e => { document.body.textContent = e.detail.message; document.body.style.color = '#fff'; }); document.body.append(el); window.__el = el; }
+</script></body></html>

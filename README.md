@@ -76,7 +76,7 @@
 
 <img src="templates/midnight-mail/preview/sample.gif" alt="午夜来信动态预览" width="240">
 
-[模板说明](templates/midnight-mail/README.md) · [有声样片](templates/midnight-mail/preview/sample.mp4) · [封面](templates/midnight-mail/preview/cover.jpg) · [配置](templates/midnight-mail/card.json) · [候选上架包](templates/midnight-mail/release/midnight-mail-candidate.zip) · [验收记录](templates/midnight-mail/QA.md)
+[模板说明](templates/midnight-mail/README.md) · [有声样片](templates/midnight-mail/preview/sample.mp4) · [封面](templates/midnight-mail/preview/cover.jpg) · [配置](templates/midnight-mail/animation/config.json) · [候选上架包](templates/midnight-mail/README.md) · [验收记录](templates/midnight-mail/QA.md)
 
 动图为静音循环预览，点击“有声样片”播放完整声音。当前为候选包，正式 Chrome pack 复验尚待完成。
 
@@ -90,3 +90,5 @@
 [模板说明](templates/new-year-cat/README.md) · [有声样片](templates/new-year-cat/preview/sample.mp4) · [封面](templates/new-year-cat/preview/cover.jpg) · [网页模板 ZIP](templates/new-year-cat/dist/new-year-cat.zip)
 
 元旦「一点星光」已恢复为METHOD.md分层模板：收件人、结尾祝福和署名可改，可选最多8秒语音条，固定标题与15秒时长不变。
+
+午夜来信已恢复METHOD分层模板：只开放收件人、结尾祝福、署名及可选最长8秒录音；旧网页候选ZIP已移除。

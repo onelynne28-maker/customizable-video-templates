@@ -1,28 +1,13 @@
 {
- "slug": "midnight-mail",
- "name": {
-  "zh": "午夜来信",
-  "en": "Midnight Mail"
- },
- "intro": {
-  "zh": "午夜来信",
-  "en": "Midnight Mail"
- },
- "priceSpark": 50,
- "seconds": 14.5,
- "occasion": "new-year",
- "cover": "cover.jpg",
- "sample": "sample.mp4",
- "card": "card.json",
- "brief": "brief.json",
- "fields": [
-  "to",
-  "sign",
-  "msg",
-  "photo",
-  "font",
-  "frame",
-  "voice"
- ],
- "engine": "1"
+  "id": "midnight-mail",
+  "title": "午夜来信 · Midnight Mail",
+  "price_spark": null,
+  "sample": "preview/sample.mp4",
+  "manifest": "animation/template.json",
+  "editable": [
+    "recipient",
+    "message",
+    "signature"
+  ],
+  "voice_max_seconds": 8
 }

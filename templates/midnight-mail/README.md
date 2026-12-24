@@ -1,23 +1,29 @@
-# 午夜来信 · Midnight Mail
+# 午夜来信 · METHOD分层模板
 
-一辆载着猫咪和烟花的红色汽车驶入午夜雪城。3、2、1倒计时后烟花绽放，原片的信封飞出，个性化新年信纸随后显现。
+[有声样片](preview/sample.mp4) · [配置](animation/config.json) · [版位](preview/layout.jpg) · [时间线](preview/timeline.svg)
 
-- 竖屏 9:16；源片 1080×1920、30 fps，14.533 秒；网站候选样片 720×1280 H.264/AAC。
-- 用户可定制收件人、祝福、署名、照片、字体、相框及最长 5 秒的录音。
-- 默认标价 50 Spark；未正式上线。
-<img src="preview/sample.gif" alt="午夜来信动态预览" width="240">
+红色汽车驶入午夜雪城，倒计时后烟花绽放，信封飞出并展开新年祝福。源片1080×1920、30fps、14.533秒；交付样片720×1280、30fps、H.264/AAC单音轨。
 
-- [有声样片](preview/sample.mp4) · [封面](preview/cover.jpg) · [正式工具包配置](card.json) · [兼容候选 ZIP](release/midnight-mail-candidate.zip)
-- 素材保留原片声音，未新增音频模型。
-- 目录：video/ 无字底片；audio/ 原片混音；animation/ 透明固定层；preview/ 示例照片和样片；card.json 为 overlay-video-card 配置。
+## 三层结构
+- video/base.mp4为共用无字底片，所有订单复用。
+- animation/透明PNG与scene.json控制固定倒计时、标题和信纸；客户仅修改recipient、message、signature。移除原照片位，祝福为整句自动折行。
+- audio/background.m4a为独立原片配乐与音效混音；可加最多8秒录音，从6.5秒起播放，背景降低10dB，成片不加长。此时间会经过烟花段，背景整体降低，不能把原混音内音乐与音效单独分离。
 
-## 复验与上架
-
-将当前目录与原版 overlay-video-card 工具包并排放置，在正常 Chrome 环境的工具目录运行：
+## 使用
+安装Node18+、FFmpeg、FFprobe与Google Chrome。在animation/runtime目录运行npm install。编辑animation/config.json，voice可为null或相对于该配置文件的录音路径。
 
 ```sh
-npm install
-node scripts/card.mjs pack ../midnight-mail
+node animation/render.mjs
+# 或指定另一份配置
+node animation/render.mjs /path/to/config.json
 ```
 
-官方 build 与 grid 已成功。官方 check 的文本排版无报错，但 Linux 测试浏览器不支持 AAC 编码，因此回退录制 VP9，正式 pack 尚未无错误通过。release 中 ZIP 为格式兼容候选包，样片通过原引擎绘制与 H.264/AAC 离线编码；发布前须正常浏览器复验。见 [验收摘要](QA.md)。作者已确认本项目素材授权及公开上传。
+结果preview/custom.mp4。运行时web/、check/与根目录card.json为临时中间文件，不属于上架网页包；核心分层入口为animation/template.json、scene.json、config.json和render.mjs。runtime是附带渲染依赖，保留原引擎及OFL字体许可，不依赖外部工具包路径。
+
+## 时序
+0–2.87秒固定倒计时；2.87–7.91秒固定新年标题与烟花；8.82秒信纸淡入并上移，9.47秒后稳定显示收件人、整句祝福和署名；片尾至少2秒可读。
+
+## 来源与许可
+沿用仓库原credits：作者提供底片，具体生成模型未记录；音轨为原片音乐和音效混音，具体来源未记录。原记录说明作者于2026-12-24确认素材授权及上传，未新增生成、未额外获取曲库素材或虚构授权。本次不再分发示例人物照片。原LICENSES.md保留历史来源记录；字体为SIL OFL，见runtime/engine/fonts/OFL.txt。语音由客户提供并确认有权使用。
+
+本次无新增模型费用。price_spark为null，商家定制售价待设置；历史网页默认50 Spark不代表METHOD定制售价。仅覆盖midnight-mail，不发布到Solgrid网站。

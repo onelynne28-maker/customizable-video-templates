@@ -1,0 +1,54 @@
+{
+  "id": "midnight-mail",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 14.533333
+  },
+  "video_layer": {
+    "file": "video/base.mp4"
+  },
+  "animation_layer": {
+    "scene": "animation/scene.json",
+    "fixed": [
+      "countdown",
+      "Happy New Year",
+      "letter paper"
+    ],
+    "editable": [
+      "recipient",
+      "message",
+      "signature"
+    ]
+  },
+  "audio_layer": {
+    "default_mix": "audio/background.m4a",
+    "voice": {
+      "at": 6.5,
+      "max_seconds": 8,
+      "duck_background_db": 10
+    }
+  },
+  "order_form": [
+    {
+      "key": "recipient",
+      "max": 20
+    },
+    {
+      "key": "message",
+      "max": 110
+    },
+    {
+      "key": "signature",
+      "max": 24
+    },
+    {
+      "key": "voice",
+      "type": "audio",
+      "max_seconds": 8,
+      "required": false
+    }
+  ],
+  "price_spark": null
+}
