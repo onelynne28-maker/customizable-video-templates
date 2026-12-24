@@ -61,3 +61,13 @@
 ![2027元旦祝福动态预览](templates/new-year-one-little-spark/preview/sample.gif)
 
 动图为静音循环预览，点击“有声样片”播放完整声音。
+
+## 午夜来信 · Midnight Mail
+
+红色小汽车、午夜倒计时、烟花和原片信封飞出；收件人、祝福、署名、照片、字体、相框及语音可定制。14.53秒，720×1280 / 30fps 样片。
+
+[模板说明](templates/midnight-mail/README.md) · [有声样片](templates/midnight-mail/preview/sample.mp4) · [配置](templates/midnight-mail/card.json) · [候选上架包](templates/midnight-mail/release/midnight-mail-candidate.zip) · [验收记录](templates/midnight-mail/QA.md)
+
+![午夜来信封面](templates/midnight-mail/preview/cover.jpg)
+
+当前为候选包，正式 Chrome pack 复验尚待完成。

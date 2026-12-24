@@ -46,5 +46,11 @@
     "title": "一点星光·2027元旦祝福",
     "path": "templates/new-year-one-little-spark",
     "manifest": "templates/new-year-one-little-spark/animation/template.json"
+  },
+  {
+    "id": "midnight-mail",
+    "title": "午夜来信 · Midnight Mail",
+    "path": "templates/midnight-mail",
+    "manifest": "templates/midnight-mail/card.json"
   }
 ]
